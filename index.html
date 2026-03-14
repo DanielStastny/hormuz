@@ -844,10 +844,10 @@ L.marker([24.1,38.2],{icon:ic('#2a9d8f',12)}).addTo(m).bindPopup(pp('🛢️ Yan
 
 // IRGC pozice
 [[27.18,56.27,'Bandar Abbas','Hlavní námořní základna IRGC. Stovky rychlých útočných člunů, protilodní rakety C-802/Noor, sklady 5 000+ námořních min.',12],
- [26.56,54.35,'Búšehr','Námořní základna + jaderná elektrárna. Jeden z hlavních íránských přístavů.',10],
+ [28.97,50.84,'Búšehr','Námořní základna + jaderná elektrárna. Jeden z hlavních íránských přístavů.',10],
  [26.77,55.8,'Ostrov Qeshm (IRGC)','Největší ostrov Perského zálivu. Raketové baterie, pozorovatelny, rychlé čluny.',10],
- [26.2,55.35,'Ostrov Larak','Protilodní raketové baterie. Strategická pozice přímo u plavební dráhy.',10],
- [26.48,55.48,'Ostrov Hormuz','IRGC pozorovatelna, radarové systémy, VHF vysílače (blokádní oznámení).',9],
+ [26.86,56.35,'Ostrov Larak','Protilodní raketové baterie. Strategická pozice přímo u plavební dráhy.',10],
+ [27.06,56.46,'Ostrov Hormuz','IRGC pozorovatelna, radarové systémy, VHF vysílače (blokádní oznámení).',9],
  [25.65,57.78,'Jask','Nový íránský námořní přístav a ropný terminál na pobřeží Ománského zálivu — mimo průliv.',9],
 ].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#c0392b',o[4])}).addTo(m).bindPopup(pp('🇮🇷 '+o[2],o[3]))});
 
@@ -877,10 +877,10 @@ L.marker([30.5,32.3],{icon:ic('#f4a261',8)}).addTo(m).bindPopup(pp('Suezský pr�
 L.polyline([[26.3,56.8],[24,60],[20,66],[15,72],[10,80],[8,88],[5,96],[8,102],[14,108],[20,114],[26,118],[32,120]],{color:'#d4a017',weight:4,opacity:.6,dashArray:'10 5'}).addTo(m).bindPopup(pp('Ropa → Čína','~5,5 mil. barelů/den — největší ropná trasa na světě. <b>BLOKOVÁNO.</b>'));
 L.polyline([[26.3,56.8],[23,60],[19,66],[15,70],[12,73]],{color:'#d4a017',weight:3,opacity:.45,dashArray:'8 5'}).addTo(m).bindPopup(pp('Ropa → Indie','~4,5 mil. barelů/den. <b>BLOKOVÁNO.</b>'));
 L.polyline([[26.3,56.8],[24,62],[20,70],[14,82],[10,95],[8,105],[14,115],[22,125],[30,132],[35,137]],{color:'#d4a017',weight:2.5,opacity:.35,dashArray:'6 4'}).addTo(m).bindPopup(pp('Ropa → Japonsko / Korea','~4 mil. barelů/den. Japonsko dováží 70 % ropy přes Hormuz — mimořádná zranitelnost.'));
-L.polyline([[26.3,56.8],[24,50],[20,42],[18,38],[22,32],[30,18],[38,8],[44,2]],{color:'#d4a017',weight:2,opacity:.3,dashArray:'5 4'}).addTo(m).bindPopup(pp('Ropa → Evropa','Via Suez. Dvojitě blokováno — Hormuz i Bab el-Mandeb.'));
+L.polyline([[26.3,56.8],[23,59],[17,54],[12.5,44],[15,42],[20,38.5],[27,34.5],[30,32.5],[33,28],[36,18],[38,10],[42,3],[46,2]],{color:'#d4a017',weight:2,opacity:.3,dashArray:'5 4'}).addTo(m).bindPopup(pp('Ropa → Evropa','Via Suez. Dvojitě blokováno — Hormuz i Bab el-Mandeb.'));
 
 // Alternativa: Mys Dobré naděje
-L.polyline([[26.3,56.8],[22,54],[15,48],[8,42],[0,35],[-8,28],[-18,20],[-28,18],[-35,18],[-34,22],[-28,12],[-18,2],[-8,-5],[2,-2],[12,0],[22,-2],[32,-5],[40,0],[45,5]],{color:'#2a9d8f',weight:2.5,opacity:.45,dashArray:'14 7'}).addTo(m).bindPopup(pp('Alternativa: Mys Dobré naděje','Objížďka kolem celé Afriky. Prodlužuje cestu o 2–3 týdny. Výrazně vyšší náklady na palivo a pojistné.'));
+L.polyline([[26.3,56.8],[22,58],[15,54],[5,48],[-5,42],[-18,38],[-30,30],[-35,20],[-34,14],[-25,6],[-10,2],[5,-8],[20,-18],[33,-10],[36,-6],[42,0],[48,2]],{color:'#2a9d8f',weight:2.5,opacity:.45,dashArray:'14 7'}).addTo(m).bindPopup(pp('Alternativa: Mys Dobré naděje','Objížďka kolem celé Afriky. Prodlužuje cestu o 2–3 týdny. Výrazně vyšší náklady na palivo a pojistné.'));
 
 // Ropovod Yanbu
 L.polyline([[24,38],[20,38],[15,40],[12.6,43.3]],{color:'#8e44ad',weight:2.5,opacity:.4,dashArray:'8 4'}).addTo(m).bindPopup(pp('Ropovod SA → Yanbu','Saúdský ropovod East-West obchází Hormuz. Max. ~5 mil. b/d (vs. 20 mil. přes průliv).'));
@@ -928,8 +928,8 @@ L.marker([26.22,56.1],{icon:lbl('💣 hlášené miny','#f39c12',11)}).addTo(m);
 // IRGC pozice
 [[27.18,56.27,'Bandar Abbas','Hlavní námořní základna IRGC. Centrum velení pro celý průliv. Stovky rychlých útočných člunů, protilodní rakety typu C-802/Noor, sklady námořních min.',12],
  [26.77,55.8,'Qeshm — IRGC','Ostrov Qeshm — největší v Perském zálivu. Raketové baterie, radary, pozice rychlých člunů.',10],
- [26.2,55.35,'Ostrov Larak','Protilodní raketové baterie krátkého doletu. Klíčová pozice — leží přímo u plavební dráhy.',10],
- [26.48,55.48,'Ostrov Hormuz','Pozorovatelna, radarové systémy, VHF vysílače (odtud šla varovná hlášení blokády).',9],
+ [26.86,56.35,'Ostrov Larak','Protilodní raketové baterie krátkého doletu. Klíčová pozice — leží přímo u plavební dráhy.',10],
+ [27.06,56.46,'Ostrov Hormuz','Pozorovatelna, radarové systémy, VHF vysílače (odtud šla varovná hlášení blokády).',9],
  [26.88,56.35,'Pobřežní baterie','Protilodní raketové pozice na íránském pobřeží. Dostřel pokrývá celou šíři průlivu.',9],
  [26.68,55.92,'Základna rychlých člunů','IRGC provozuje stovky malých rychlých člunů schopných rojových útoků na tankery.',9],
 ].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#c0392b',o[4])}).addTo(m).bindPopup(pp('🇮🇷 '+o[2],o[3]))});
@@ -988,7 +988,7 @@ window.addEventListener('scroll',function(){var c='';secs.forEach(function(s){if
   // Gather readable text from a section
   function getSectionText(section){
     var parts=[];
-    var els=section.querySelectorAll('.chapter-intro, .prose p, .ex, .info-card p, .at-panel.vis p, .sc-p.vis p, .sc-p.vis h3');
+    var els=section.querySelectorAll('.section-lead, .chapter-intro, .prose p, .ex, .info-card p, .tl-t, .tl-b, .at-panel.vis p, .sc-p.vis p, .sc-p.vis h3');
     els.forEach(function(el){
       var t=el.textContent.trim();
       if(t.length>10)parts.push(t);
