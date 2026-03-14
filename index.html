@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hormuzský průliv — Krize 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<style>
+:root{--bg:#0a0e17;--bg2:#111827;--bg3:#1a2332;--text:#e8e6e3;--text-dim:#8b9cb5;--accent:#e63946;--accent2:#f4a261;--accent3:#2a9d8f;--oil:#d4a017;--water:#0d2845;--water-light:#1a5276;--iran:#c0392b;--usa:#2c5aa0;--israel:#1a6baa;--saudi:#27ae60;--china:#e74c3c;--card:rgba(26,35,50,0.85);--border:rgba(255,255,255,0.08)}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Lora',Georgia,serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden;font-size:16.5px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--accent);border-radius:3px}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:2rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 80%,rgba(230,57,70,0.12) 0%,transparent 60%),radial-gradient(ellipse at 20% 20%,rgba(29,78,137,0.15) 0%,transparent 50%)}
+.hero-badge{font-family:'JetBrains Mono',monospace;font-size:.75rem;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);border:1px solid var(--accent);padding:.4rem 1.2rem;border-radius:2px;margin-bottom:2rem;position:relative;animation:pb 2s ease-in-out infinite}
+@keyframes pb{0%,100%{border-color:var(--accent);box-shadow:0 0 10px rgba(230,57,70,0.2)}50%{border-color:var(--accent2);box-shadow:0 0 20px rgba(244,162,97,0.3)}}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.5rem,7vw,5.5rem);font-weight:900;line-height:1.1;position:relative;max-width:900px}
+.hero h1 span{color:var(--accent)}
+.hero-sub{font-size:1.12rem;color:var(--text-dim);max-width:650px;margin-top:1.5rem;position:relative;font-weight:400;font-style:italic}
+.hero-date{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--accent2);margin-top:2rem;position:relative}
+.scroll-hint{position:absolute;bottom:2rem;animation:bob 2s ease-in-out infinite;color:var(--text-dim);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(8px)}}
+.sticky-nav{position:sticky;top:0;z-index:100;background:rgba(10,14,23,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:.6rem 1rem;display:flex;gap:.5rem;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.sticky-nav a{color:var(--text-dim);text-decoration:none;font-size:.75rem;font-family:'Source Sans 3',sans-serif;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap;padding:.4rem .8rem;border-radius:3px;transition:all .3s}
+.sticky-nav a:hover,.sticky-nav a.active{color:var(--accent);background:rgba(230,57,70,0.1)}
+section{max-width:1100px;margin:0 auto;padding:4rem 1.5rem}
+section h2{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.8rem);font-weight:700;margin-bottom:.5rem}
+section h2 .num{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.7em;margin-right:.5rem}
+.section-lead{font-size:1.08rem;color:var(--text-dim);margin-bottom:2.5rem;max-width:720px;font-weight:400;font-style:italic}
+.divider{width:60px;height:3px;background:var(--accent);margin:1rem 0 2rem}
+.map-wrap{background:var(--bg2);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:2rem 0;position:relative}
+.lmap{width:100%;height:480px}
+@media(max-width:700px){.lmap{height:340px}}
+.leaflet-popup-content-wrapper{background:rgba(10,14,23,.96)!important;color:#e8e6e3!important;border-radius:6px!important;border:1px solid rgba(255,255,255,.1)!important;box-shadow:0 8px 30px rgba(0,0,0,.6)!important}
+.leaflet-popup-content{font-family:'Lora',Georgia,serif!important;font-size:.88rem!important;line-height:1.6!important;margin:10px 14px!important}
+.leaflet-popup-content b{color:#e63946!important;font-size:.95rem}
+.leaflet-popup-content .sub{color:#8b9cb5;font-size:.82rem;margin-top:4px;font-family:'Source Sans 3',sans-serif;line-height:1.5}
+.leaflet-popup-tip{background:rgba(10,14,23,.96)!important}
+.leaflet-container a.leaflet-popup-close-button{color:#8b9cb5!important;font-size:18px!important}
+.leaflet-control-zoom a{background:rgba(10,14,23,.88)!important;color:#8b9cb5!important;border-color:rgba(255,255,255,.08)!important}
+.leaflet-control-zoom a:hover{background:rgba(10,14,23,1)!important;color:#e63946!important}
+@keyframes lpp{0%{transform:scale(1);opacity:.6}100%{transform:scale(2.5);opacity:0}}
+.map-tip{display:none}
+.map-legend{display:flex;flex-wrap:wrap;gap:1rem;padding:.8rem 1.5rem;background:rgba(0,0,0,.3);font-size:.75rem;font-family:'Source Sans 3',sans-serif}
+.map-lbl{position:absolute;top:10px;left:10px;z-index:800;background:rgba(8,12,20,.88);backdrop-filter:blur(8px);padding:.45rem .9rem;border-radius:4px;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:var(--accent);border:1px solid rgba(230,57,70,.2);pointer-events:none}
+.leaflet-popup-content-wrapper{background:rgba(10,14,23,.95)!important;color:var(--text)!important;border-radius:6px!important;border:1px solid var(--border)!important;box-shadow:0 4px 24px rgba(0,0,0,.5)!important}
+.leaflet-popup-content{font-family:'Lora',serif!important;font-size:.88rem!important;line-height:1.55!important;margin:10px 14px!important}
+.leaflet-popup-content b{color:var(--accent)!important;font-family:'Source Sans 3',sans-serif!important}
+.leaflet-popup-content .sub{color:var(--text-dim);font-size:.8rem;margin-top:.2rem}
+.leaflet-popup-tip{background:rgba(10,14,23,.95)!important}
+.leaflet-container a.leaflet-popup-close-button{color:var(--text-dim)!important}
+.leaflet-container{background:var(--bg2)!important;font-family:'Source Sans 3',sans-serif!important}
+.pm{border-radius:50%;box-shadow:0 0 10px currentColor;border:2px solid rgba(255,255,255,.25)}
+.pm-pulse{position:relative}.pm-pulse::after{content:'';position:absolute;inset:-5px;border-radius:50%;border:2px solid;opacity:.5;animation:lpp 2s ease-out infinite}
+@keyframes lpp{0%{transform:scale(1);opacity:.5}100%{transform:scale(2.8);opacity:0}}
+.map-legend .li{display:flex;align-items:center;gap:.4rem}
+.ld{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2rem 0}
+.stat-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1.5rem;text-align:center;transition:all .3s}
+.stat-card:hover{border-color:var(--accent);transform:translateY(-2px)}
+.stat-num{font-family:'Playfair Display',serif;font-size:2.5rem;font-weight:900;color:var(--accent);line-height:1}
+.stat-num.gold{color:var(--oil)}.stat-num.blue{color:#2d7ec7}.stat-num.green{color:var(--accent3)}
+.stat-label{font-size:.75rem;color:var(--text-dim);margin-top:.3rem;text-transform:uppercase;letter-spacing:.1em;font-family:'Source Sans 3',sans-serif}
+.cards-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin:2rem 0}
+.info-card{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.8rem;transition:all .3s}
+.info-card:hover{border-color:var(--accent2)}
+.info-card h3{font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:.8rem}
+.info-card p{font-size:.92rem;color:var(--text-dim);line-height:1.7}
+.card-icon{font-size:2rem;margin-bottom:.8rem}
+.sc-tabs{display:flex;gap:.5rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.sc-tab{padding:.6rem 1.2rem;border:1px solid var(--border);border-radius:4px;background:transparent;color:var(--text-dim);font-family:'Source Sans 3',sans-serif;font-size:.82rem;font-weight:600;cursor:pointer;transition:all .3s}
+.sc-tab:hover{border-color:var(--text-dim)}
+.sc-tab.ao{border-color:var(--accent3);color:var(--accent3);background:rgba(42,157,143,.1)}
+.sc-tab.ar{border-color:var(--accent2);color:var(--accent2);background:rgba(244,162,97,.1)}
+.sc-tab.ap{border-color:var(--accent);color:var(--accent);background:rgba(230,57,70,.1)}
+.sc-content{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:2rem}
+.sc-content h3{font-family:'Playfair Display',serif;font-size:1.4rem;margin-bottom:1rem}
+.sc-p{display:none}.sc-p.vis{display:block}
+.obc{margin:2rem 0}.obr{display:flex;align-items:center;margin-bottom:.6rem;gap:.8rem}
+.obl{width:120px;text-align:right;font-size:.8rem;color:var(--text-dim);flex-shrink:0;font-family:'Source Sans 3',sans-serif}
+.obt{flex:1;height:28px;background:rgba(255,255,255,.04);border-radius:4px;overflow:hidden}
+.obf{height:100%;border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:.75rem;font-weight:600;color:#fff;transition:width 1.5s cubic-bezier(.22,1,.36,1);width:0}
+.obf.an{width:var(--w)}
+.at-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin:1.5rem 0}
+.at-tab{padding:.5rem 1rem;border:2px solid;border-radius:4px;background:transparent;font-family:'Source Sans 3',sans-serif;font-size:.85rem;font-weight:600;cursor:pointer;transition:all .3s;opacity:.6}
+.at-tab:hover,.at-tab.ac{opacity:1}
+.at-panel{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:1.5rem 2rem;display:none}
+.at-panel.vis{display:block}
+.at-panel h3{font-family:'Playfair Display',serif;margin-bottom:.8rem}
+.at-panel p{color:var(--text-dim);font-size:.95rem;line-height:1.75}
+.timeline{position:relative;padding-left:3rem}
+.timeline::before{content:'';position:absolute;left:12px;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--accent),var(--accent2),var(--accent3))}
+.tl-item{position:relative;margin-bottom:2rem;padding:1.2rem 1.5rem;background:var(--card);border:1px solid var(--border);border-radius:6px;cursor:pointer;transition:all .3s}
+.tl-item:hover{border-color:var(--accent);transform:translateX(4px);box-shadow:-4px 0 20px rgba(230,57,70,.15)}
+.tl-item::before{content:'';position:absolute;left:-2.38rem;top:1.5rem;width:12px;height:12px;border-radius:50%;background:var(--accent);border:2px solid var(--bg);z-index:1}
+.tl-item.pp::before{background:var(--accent2)}.tl-item.pw::before{background:var(--accent)}.tl-item.ph::before{background:var(--oil)}
+.tl-d{font-family:'JetBrains Mono',monospace;font-size:.75rem;color:var(--accent);margin-bottom:.3rem}
+.tl-t{font-family:'Playfair Display',serif;font-size:1.1rem;font-weight:700;margin-bottom:.3rem}
+.tl-b{font-size:.92rem;color:var(--text-dim);display:none;line-height:1.75}.tl-item.open .tl-b{display:block;margin-top:.5rem}
+.tl-tag{display:inline-block;font-size:.62rem;padding:.15rem .5rem;border-radius:2px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;font-family:'Source Sans 3',sans-serif}
+.tw{background:rgba(230,57,70,.2);color:var(--accent)}.to{background:rgba(212,160,23,.2);color:var(--oil)}.td{background:rgba(42,157,143,.2);color:var(--accent3)}
+.ex{background:rgba(42,157,143,.08);border-left:3px solid var(--accent3);padding:1.2rem 1.5rem;margin:1.5rem 0;border-radius:0 6px 6px 0;font-size:.95rem}
+.ex strong{color:var(--accent3)}
+.exw{background:rgba(230,57,70,.08);border-left-color:var(--accent)}.exw strong{color:var(--accent)}
+.exo{background:rgba(212,160,23,.08);border-left-color:var(--oil)}.exo strong{color:var(--oil)}
+.prose{font-size:1.05rem;color:var(--text);line-height:1.95;max-width:780px;margin:1.5rem 0;letter-spacing:.01em}
+.prose p{margin-bottom:1.2rem}
+.prose p:last-child{margin-bottom:0}
+.prose strong{color:var(--text);font-weight:700}
+.prose em{color:var(--accent2);font-style:italic}
+.prose-wide{max-width:100%}
+.chapter-intro{font-size:1.1rem;color:var(--text);line-height:1.95;max-width:780px;margin-bottom:2rem;border-left:3px solid rgba(255,255,255,.08);padding-left:1.2rem}
+.chapter-intro::first-line{font-weight:600}
+.tts-btn{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .9rem;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:rgba(255,255,255,.04);color:var(--text-dim);font-family:'Source Sans 3',sans-serif;font-size:.78rem;font-weight:600;cursor:pointer;transition:all .3s;margin-bottom:1rem;letter-spacing:.02em;-webkit-user-select:none;user-select:none}
+.tts-btn:hover{border-color:var(--accent3);color:var(--accent3);background:rgba(42,157,143,.08)}
+.tts-btn.playing{border-color:var(--accent);color:var(--accent);background:rgba(230,57,70,.08)}
+.tts-btn.playing:hover{border-color:var(--accent);color:var(--accent)}
+.tts-btn .tts-icon{font-size:1rem;line-height:1}
+.tts-btn .tts-bar{display:inline-flex;gap:2px;align-items:end;height:12px}
+.tts-btn .tts-bar span{display:inline-block;width:3px;background:currentColor;border-radius:1px;animation:none}
+.tts-btn.playing .tts-bar span{animation:ttsEq .6s ease-in-out infinite alternate}
+.tts-btn.playing .tts-bar span:nth-child(1){animation-delay:0s;height:4px}
+.tts-btn.playing .tts-bar span:nth-child(2){animation-delay:.15s;height:8px}
+.tts-btn.playing .tts-bar span:nth-child(3){animation-delay:.3s;height:6px}
+.tts-btn.playing .tts-bar span:nth-child(4){animation-delay:.45s;height:10px}
+@keyframes ttsEq{0%{height:3px}100%{height:12px}}
+.tts-speed{display:inline-flex;align-items:center;gap:.3rem;margin-left:.5rem;font-size:.72rem;color:var(--text-dim)}
+.tts-speed button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:3px;color:var(--text-dim);font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.15rem .35rem;cursor:pointer;transition:all .2s}
+.tts-speed button:hover{border-color:var(--accent3);color:var(--accent3)}
+.tts-speed button.spd-active{border-color:var(--accent3);color:var(--accent3);background:rgba(42,157,143,.12)}
+footer{text-align:center;padding:3rem 1.5rem;color:var(--text-dim);font-size:.8rem;border-top:1px solid var(--border)}
+@media(max-width:700px){section{padding:2.5rem 1rem}.timeline{padding-left:2.2rem}.tl-item::before{left:-1.62rem}.obl{width:80px;font-size:.7rem}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-badge">⚠ Situační report — živá krize</div>
+  <h1>Bitva o <span>Hormuzský průliv</span></h1>
+  <p class="hero-sub">Jak série eskalací přerostla v největší narušení dodávek ropy v dějinách. Interaktivní průvodce krizí — od kontextu přes mapy až po scénáře budoucnosti.</p>
+  <p class="hero-date">Aktualizováno 14. března 2026</p>
+  <div class="scroll-hint">▼ Scrolluj dolů</div>
+</div>
+
+<nav class="sticky-nav" id="nav">
+  <a href="#s1">Co je průliv</a><a href="#s2">Proč je klíčový</a><a href="#s3">Časová osa</a><a href="#s4">Globální trasy</a><a href="#s5">Anatomie průlivu</a><a href="#s6">Hráči</a><a href="#s7">Krize teď</a><a href="#s8e">Ekonomika</a><a href="#s9eu">Evropa</a><a href="#s10">Scénáře</a>
+</nav>
+
+<!-- 01 -->
+<section id="s1">
+  <h2><span class="num">01</span> Co je Hormuzský průliv?</h2><div class="divider"></div>
+  <p class="section-lead">Úzký mořský průjezd mezi Íránem a Ománem, kudy proudí pětina veškeré ropy na světě.</p>
+
+  <div class="chapter-intro">Hormuzský průliv je úžina mezi jižním pobřežím Íránu a Ománským poloostrovem Musandam. Je dlouhý asi 167 kilometrů a v nejužším bodě měří pouhých 39 kilometrů — zhruba jako vzdálenost z Prahy do Berouna. Na obou březích leží kopce a skalnaté útesy, ale pod hladinou je mořské dno dostatečně hluboké i pro největší ropné tankery světa.</div>
+
+  <div class="prose">
+    <p>Aby si člověk uvědomil, proč je tento kousek moře tak důležitý, stačí se podívat na mapu. Perský záliv je jako obrovské jezero obklopené státy, pod jejichž pouštním pískem se skrývá zhruba třetina světových zásob ropy. Saúdská Arábie, Irák, Kuvajt, Katar, Bahrajn a Spojené arabské emiráty — to jsou země, které po desetiletí zásobují svět energií. Ale všechna ta ropa, všechen ten plyn se z tohoto „jezera" dostane na otevřené moře jedinou cestou: přes Hormuzský průliv.</p>
+    <p>Na severním břehu průlivu leží Írán — stát, který má ve svých rukou klíč od těchto pomyslných dveří. Na jižním břehu leží Ománský poloostrov Musandam a pobřeží Spojených arabských emirátů. Námořní trasy procházejí dvěma úzkými koridory — jeden pro lodě, které vplouvají do zálivu (většinou prázdné tankery), a druhý pro ty, které z něj vyplouvají naložené ropou. Každý z těchto koridorů je široký asi tři kilometry. Stačí si představit dvě dálnice vedle sebe, po nichž se místo kamionů pohybují obrovské tankery velikosti fotbalového hřiště.</p>
+    <p>Tato úžina není důležitá od včerejška. Námořní obchod tudy proudí po staletí — dávno před tím, než kdokoli věděl o ropě. Ale teprve ve 20. století, kdy se z Perského zálivu stala energetická pokladnice světa, se průliv proměnil v jednu z nejstřeženějších a nejnapjatějších oblastí planety.</p>
+  </div>
+
+  <div class="ex"><strong>🎒 Jednoduše řečeno:</strong> Představ si obrovský bazén plný důležitých věcí (Perský záliv). Z bazénu vede ven jen jedna úzká brána (průliv). Když ji někdo zablokuje, nic se nedostane ven. A svět ty věci — ropu a plyn — potřebuje každý den, aby fungovaly elektrárny, továrny, auta a letadla.</div>
+  <div class="map-wrap"><div class="map-lbl">📍 Perský záliv — terminály, základny, blokáda</div><div id="map1" class="lmap"></div>
+    <div class="map-legend">
+      <div class="li"><div class="ld" style="background:#d4a017"></div>Ropné terminály</div>
+      <div class="li"><div class="ld" style="background:#c0392b"></div>IRGC základny</div>
+      <div class="li"><div class="ld" style="background:#2c5aa0"></div>Základny USA</div>
+      <div class="li"><div class="ld" style="background:#2a9d8f"></div>Ropovody bypass</div>
+      <div class="li"><div class="ld" style="background:transparent;border:2px solid #e63946"></div>Zóna blokády</div>
+    </div>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num gold">39</div><div class="stat-label">km nejužší místo</div></div>
+    <div class="stat-card"><div class="stat-num">20%</div><div class="stat-label">světové spotřeby ropy</div></div>
+    <div class="stat-card"><div class="stat-num blue">20M</div><div class="stat-label">barelů/den (2024)</div></div>
+    <div class="stat-card"><div class="stat-num green">20%</div><div class="stat-label">světového LNG</div></div>
+  </div>
+</section>
+
+<!-- 02 -->
+<section id="s2">
+  <h2><span class="num">02</span> Proč je tak důležitý?</h2><div class="divider"></div>
+  <p class="section-lead">Průliv je hrdlo lahve. Když ho někdo uzavře, celý svět to pozná.</p>
+
+  <div class="prose">
+    <p>Čísla jsou ohromující. Každý den propluje Hormuzským průlivem přibližně 20 milionů barelů ropy — to je asi pětina veškeré ropy, kterou lidé na Zemi spotřebují. V penězích to představuje zhruba 1,5 miliardy dolarů denně. Kromě ropy tudy putuje i pětina celosvětového zkapalněného zemního plynu (LNG), který se používá k vytápění domů a výrobě elektřiny zejména v Japonsku, Jižní Koreji a Evropě.</p>
+    <p>Kdo tuto ropu odebírá? <em>Drtivá většina — 84 procent — míří do Asie.</em> Čína, Indie, Japonsko a Jižní Korea jsou čtyři největší odběratelé. Japonsko je na ropě z Perského zálivu závislé mimořádně — přibližně 70 procent veškerého japonského importu prochází právě přes Hormuz. Pro Spojené státy je přímý import z průlivu menší (asi 2 procenta spotřeby), ale to neznamená, že se jich uzavření netýká. Ropa je globální komodita — když jí na trhu chybí miliony barelů, cena stoupne pro všechny, ať žijí v Tokiu, Praze nebo New Yorku.</p>
+    <p>Ale ropa a plyn nejsou jediné, co tudy proudí. Perský záliv je jedním z největších světových vývozců <em>hnojiv</em> — přibližně třetina globálního obchodu s hnojivy prochází tímto průlivem. Blízký východ je také zodpovědný za zhruba 21 procent celosvětové výroby hliníku, který se používá v automobilech, letadlech i stavebnictví. Když se průliv uzavře, není to jen „problém s benzínem" — je to problém, který se dostane až na jídelní stůl, protože bez hnojiv klesnou výnosy na polích.</p>
+  </div>
+
+  <div class="ex exo"><strong>🛢️ Klíčové číslo:</strong> V roce 2024 tudy denně proplula ropa za ~1,5 miliardy dolarů. 84 % míří do Asie — hlavně Čína, Indie, Japonsko a Korea.</div>
+  <h3 style="font-family:'Playfair Display';margin:2rem 0 1rem">Kam míří ropa z průlivu?</h3>
+  <div class="obc" id="oilBars">
+    <div class="obr"><div class="obl">Čína</div><div class="obt"><div class="obf" style="--w:82%;background:linear-gradient(90deg,#c0392b,#e74c3c)">~28 %</div></div></div>
+    <div class="obr"><div class="obl">Indie</div><div class="obt"><div class="obf" style="--w:65%;background:linear-gradient(90deg,#e67e22,#f39c12)">~22 %</div></div></div>
+    <div class="obr"><div class="obl">Japonsko</div><div class="obt"><div class="obf" style="--w:38%;background:linear-gradient(90deg,#2980b9,#3498db)">~12 %</div></div></div>
+    <div class="obr"><div class="obl">Jižní Korea</div><div class="obt"><div class="obf" style="--w:28%;background:linear-gradient(90deg,#16a085,#1abc9c)">~9 %</div></div></div>
+    <div class="obr"><div class="obl">Evropa</div><div class="obt"><div class="obf" style="--w:22%;background:linear-gradient(90deg,#8e44ad,#9b59b6)">~7 %</div></div></div>
+    <div class="obr"><div class="obl">USA</div><div class="obt"><div class="obf" style="--w:18%;background:linear-gradient(90deg,#2c5aa0,#3a7bd5)">~6 %</div></div></div>
+    <div class="obr"><div class="obl">Ostatní</div><div class="obt"><div class="obf" style="--w:45%;background:linear-gradient(90deg,#555,#777)">~16 %</div></div></div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem">
+    <p><strong>Existuje nějaká alternativa?</strong> V teorii ano, v praxi velmi omezená. Saúdská Arábie má ropovod East-West, který vede z ropných polí u Perského zálivu napříč pouští do přístavu Yanbu na pobřeží Rudého moře. Jeho kapacita je asi 5 milionů barelů denně. Spojené arabské emiráty zbudovaly ropovod Habshan–Fujairah, který vede k přístavu Fujairah na Ománském zálivu — tedy na druhou stranu průlivu, mimo dosah blokády. Ten zvládne asi 1,5 milionu barelů denně.</p>
+    <p>Dohromady mohou tyto alternativy přepravit navíc asi 3 miliony barelů denně. To zní hodně, ale průlivem normálně teče 20 milionů. Chybějících 17 milionů nic nezaplní. A je tu ještě jeden problém: <em>zkapalněný zemní plyn potrubím přepravit nelze.</em> Ten se musí naložit na speciální chladicí lodě a ty musí plout přes průliv. Katar, největší světový vývozce LNG, nemá žádnou alternativu — buď jeho plyn propluje Hormuzem, nebo se nedostane nikam.</p>
+  </div>
+
+  <div class="cards-row" style="margin-top:2rem">
+    <div class="info-card"><div class="card-icon">🚢</div><h3>Alternativní trasy?</h3><p>SA ropovod East-West (5M b/d) → Yanbu. SAE Habshan–Fujairah (~1.5M b/d). Max. ~3M b/d navíc — zlomek z 20M.</p></div>
+    <div class="info-card"><div class="card-icon">⚠️</div><h3>LNG nelze obejít</h3><p>LNG z Kataru musí jít lodí přes Hormuz. Potrubí neexistuje. Totéž hnojiva, hliník, petrochemie.</p></div>
+    <div class="info-card"><div class="card-icon">💰</div><h3>Cenový šok</h3><p>Brent: z $71 na ~$120/barel. Benzín v Kalifornii přes $5/galon. Japonsko uvolňuje 80M barelů ze zásob.</p></div>
+  </div>
+</section>
+
+<!-- 03 TIMELINE -->
+<section id="s3">
+  <h2><span class="num">03</span> Jak se konflikt vyvíjel</h2><div class="divider"></div>
+  <p class="section-lead">Od proxy válek po operaci Epic Fury. Klikni na událost pro detail.</p>
+
+  <div class="prose">
+    <p>Současná krize nevznikla ze dne na den. Je výsledkem desetiletí narůstajícího napětí mezi Íránem na jedné straně a Izraelem se Spojenými státy na straně druhé. Írán od islámské revoluce v roce 1979 budoval síť spojeneckých ozbrojených skupin po celém Blízkém východě — Hizballáh v Libanonu, Hamás v Pásmu Gazy, Húsíové v Jemenu. Izrael tuto síť vnímal jako existenční hrozbu. A nad tím vším visela otázka íránského jaderného programu: směřuje Írán k jaderné zbrani?</p>
+    <p>Konflikt se vyhrotil ve dvou vlnách. Nejprve přišla <em>Dvanáctidenní válka v červnu 2025</em> — první přímá vojenská konfrontace mezi Íránem a Izraelem. Skončila příměřím, ale nezodpověděla základní otázku: co bude dál s íránským jaderným programem? O osm měsíců později přišla odpověď v podobě <em>operace Epic Fury</em> — mnohem většího a brutálnějšího úderu, který změnil všechno.</p>
+  </div>
+
+  <div class="ex"><strong>🎒 Jednoduše řečeno:</strong> Představ si dvě skupiny, které se nemají rády už léta. Občas na sebe křičí, občas si hodí kamenem. V létě 2025 se porvaly poprvé naplno, ale učitelé je zastavili. V únoru 2026 ale přišla mnohem větší rvačka — a ta pokračuje dodnes.</div>
+
+  <div class="timeline" style="margin-top:2rem">
+    <div class="tl-item pp" onclick="this.classList.toggle('open')"><div class="tl-d">Duben–Říjen 2024</div><div class="tl-t">Přímé údery Írán ↔ Izrael <span class="tl-tag tw">válka</span></div><div class="tl-b">První přímé vojenské střety. Duben: Izrael zasáhl íránský konzulát v Damašku. Írán odpověděl masivním útokem. Říjen: další odvety.</div></div>
+    <div class="tl-item pp" onclick="this.classList.toggle('open')"><div class="tl-d">Březen–Květen 2025</div><div class="tl-t">Jaderné vyjednávání zkrachuje <span class="tl-tag td">diplomacie</span></div><div class="tl-b">Trump dal Íránu ultimátum. IAEA: uran na 9 zbraní. 12. 6. 2025 Írán prohlášen za nesplňující závazky.</div></div>
+    <div class="tl-item pw" onclick="this.classList.toggle('open')"><div class="tl-d">13.–24. června 2025</div><div class="tl-t">Dvanáctidenní válka <span class="tl-tag tw">válka</span></div><div class="tl-b">Izrael (Rising Lion) zasáhl jaderné cíle, zabiti velitelé IRGC. Írán: 550+ raket, 1000+ dronů. USA 22. 6. bombardují Natanz/Fordow/Isfahán. Příměří 24. 6. — 610 mrtvých Írán, 28 Izrael. Hormuz zůstal otevřen.</div></div>
+    <div class="tl-item pp" onclick="this.classList.toggle('open')"><div class="tl-d">Léto 2025 – Leden 2026</div><div class="tl-t">Írán se přezbrojuje <span class="tl-tag td">diplomacie</span></div><div class="tl-b">Írán obnovoval raketový arzenál. USA: „maximum pressure" sankce. Protesty v lednu 2026 tvrdě potlačeny.</div></div>
+    <div class="tl-item pw" onclick="this.classList.toggle('open')"><div class="tl-d">15.–20. února 2026</div><div class="tl-t">Írán zrychluje export ropy <span class="tl-tag to">ropa</span></div><div class="tl-b">3× export, prázdnění zásobníků — čekal útok. SA totéž. Pojistné tankerů +100–200 %.</div></div>
+    <div class="tl-item pw" onclick="this.classList.toggle('open')"><div class="tl-d">28. února 2026, 1:15</div><div class="tl-t">Operace Epic Fury <span class="tl-tag tw">válka</span></div><div class="tl-b">USA + Izrael: masivní nálety. 1700+ cílů za 72 h. Zabit Chameneí. 50+ lodí zničeno za 10 dní. 5000+ cílů celkem.</div></div>
+    <div class="tl-item pw" onclick="this.classList.toggle('open')"><div class="tl-d">28. 2.–2. 3.</div><div class="tl-t">Íránská odveta <span class="tl-tag tw">válka</span></div><div class="tl-b">Rakety na Al Udeid (Katar), Camp Arifjan (Kuvajt), Bahrajn, Jebel Ali (Dubaj), Ras Tanura (SA). IRGC na VHF: „Průjezd NENÍ povolen."</div></div>
+    <div class="tl-item ph" onclick="this.classList.toggle('open')"><div class="tl-d">1.–4. března</div><div class="tl-t">Hormuz se zavírá <span class="tl-tag to">ropa</span></div><div class="tl-b">0 lodí 1.–2. 3. Maersk/CMA CGM/Hapag-Lloyd stop. 3 tankery zasaženy. 4. 3. IRGC: průliv „uzavřen". 150+ tankerů kotví. Katar: stop LNG.</div></div>
+    <div class="tl-item ph" onclick="this.classList.toggle('open')"><div class="tl-d">5.–7. března</div><div class="tl-t">Čínské lodě proplují <span class="tl-tag td">diplomacie</span></div><div class="tl-b">Výjimka pro Čínu. Iron Maiden: „CHINA OWNER". Turecký tanker: „muslimský vlastník". Blokáda jen pro „Západ".</div></div>
+    <div class="tl-item ph" onclick="this.classList.toggle('open')"><div class="tl-d">6.–14. března — DNES</div><div class="tl-t">Krize se prohlubuje <span class="tl-tag to">ropa</span></div><div class="tl-b">Dron zasáhl tanker 800 km od průlivu (Kuvajt). Nový vůdce Mojtaba: průliv zůstane zavřen. Brent >$100. IEA: 400M barelů z rezerv. FR/UK/DE chystají eskorty. 300+ lodí uvězněno. Největší narušení dodávek v historii.</div></div>
+  </div>
+
+  <div class="prose" style="margin-top:2rem">
+    <p>Z časové osy je patrný jasný vzorec: každá další eskalace byla o řád větší než ta předchozí. Dvanáctidenní válka v červnu 2025 zasáhla desítky cílů — operace Epic Fury tisíce. V červnu 2025 Hormuz zůstal otevřený — v březnu 2026 se uzavřel. A klíčový rozdíl: <em>v roce 2025 existovalo diplomatické řešení, protože žili všichni klíčoví aktéři.</em> Zabití Nejvyššího vůdce Chameneího v únoru 2026 tento scénář prakticky vyloučilo.</p>
+  </div>
+</section>
+
+<!-- 04 WORLD MAP -->
+<section id="s4">
+  <h2><span class="num">04</span> Globální ropné trasy</h2><div class="divider"></div>
+  <p class="section-lead">Odkud kam ropa putuje — a co se stane, když hlavní trasa vypadne.</p>
+
+  <div class="prose">
+    <p>Ropa vytěžená v Perském zálivu putuje tankery přes Hormuzský průliv do Indického oceánu a odtud se větví do celého světa. Největší proud míří na východ — do čínských přístavů Ningbo a Qingdao, do indické Mumbaie, do japonské Jokohaiy a jihokorejského Ulsanu. Menší část se obrací na západ — přes Suezský průplav do Středomoří a Evropy, nebo rovnou do amerických rafinérií na pobřeží Mexického zálivu.</p>
+    <p>Když se Hormuz uzavřel v březnu 2026, všechny tyto proudy najednou vyschly. Tankery, které se nestihly dostat ven, kotvily uvnitř zálivu bez možnosti odplout. Nové tankery se zastavily v Ománském zálivu a čekaly. Kontejnerové společnosti Maersk, CMA CGM a Hapag-Lloyd oznámily okamžité zastavení tranzitů. Jediná alternativa — objíždět celou Afriku přes Mys Dobré naděje — prodlužuje cestu o dva až tři týdny a výrazně zvyšuje náklady.</p>
+    <p>Na mapě níže vidíš hlavní trasy a jejich alternativy. Tloušťka čar odpovídá přepravovanému objemu.</p>
+  </div>
+  <div class="map-wrap"><div class="map-lbl">🌍 Globální ropné trasy a dopad blokády</div><div id="map2" class="lmap" style="height:520px"></div>
+    <div class="map-legend">
+      <div class="li"><div class="ld" style="background:#d4a017"></div>Hlavní ropné trasy (blokované)</div>
+      <div class="li"><div class="ld" style="background:#2a9d8f"></div>Alternativa (Mys Dobré naděje)</div>
+      <div class="li"><div class="ld" style="background:#8e44ad"></div>Ropovod bypass</div>
+      <div class="li"><div class="ld" style="background:#e63946"></div>Blokáda / ohrožení</div>
+    </div>
+  </div>
+  <div class="ex exw"><strong>⚡</strong> Kapacita alternativ: max ~3M b/d. Průlivem proudilo 20M. Chybí 17M b/d — nezaplnitelná mezera.</div>
+</section>
+
+<!-- 05 STRAIT DETAIL -->
+<section id="s5">
+  <h2><span class="num">05</span> Anatomie průlivu</h2><div class="divider"></div>
+  <p class="section-lead">Detailní pohled na oblast, kterou americké námořnictvo nazývá „íránským kill boxem".</p>
+
+  <div class="prose">
+    <p>Proč je Hormuz tak těžké vojensky zajistit, i pro nejmocnější námořnictvo světa? Odpověď je v geografii. Průliv se skládá ze dvou plavebních koridorů, každý široký pouhé tři kilometry — oddělené dvoukilometrovým pásem. Na severu se tyčí íránské pobřeží, posetý raketovými bateriemi a základnami Islámských revolučních gard (IRGC). Na jižní straně leží ománský poloostrov Musandam — skalnatý, těžko dostupný.</p>
+    <p>IRGC operuje z několika klíčových bodů. Na ostrově Qeshm — největším v Perském zálivu — jsou raketové pozice. Na malém ostrově Larak nedaleko plavební trasy stojí protilodní baterie. Přístav Bandar Abbas je hlavní námořní základnou IRGC, odkud vyplouvají rychlé útočné čluny. Tyto čluny — malé, hbité, těžko zaměřitelné — dokážou rojit se kolem obrovských tankerů a odpalovat protilodní střely na krátkou vzdálenost.</p>
+    <p>Írán rovněž disponuje tisíci námořních min. Podle zpráv jich během současného konfliktu položil v průlivu méně než deset, ale i jediná mina stačí k vyřazení tankeru — a hlavně k vyvolání paniky, která zastaví veškerý provoz. Americké námořnictvo už v 80. letech zažilo, jak obtížné je miny z průlivu odstraňovat. Dnešní íránské miny jsou sofistikovanější a v kombinaci s drony a raketami vytvářejí to, čemu vojenští analytici říkají <em>„Anti-Access/Area Denial" zóna</em> — prostor, kam se ani mocný nepřítel nedostane bez velkého rizika.</p>
+  </div>
+  <div class="map-wrap"><div class="map-lbl">🎯 Anatomie průlivu — plavební dráhy, miny, IRGC pozice</div><div id="map3" class="lmap" style="height:500px"></div>
+    <div class="map-legend">
+      <div class="li"><div class="ld" style="background:#d4a017"></div>Plavební dráha VEN</div>
+      <div class="li"><div class="ld" style="background:rgba(255,255,255,.3)"></div>Plavební dráha DOVNITŘ</div>
+      <div class="li"><div class="ld" style="background:#c0392b"></div>IRGC pozice</div>
+      <div class="li"><div class="ld" style="background:#f39c12"></div>Hlášené miny</div>
+      <div class="li"><div class="ld" style="background:rgba(230,57,70,.15)"></div>„Kill box" (US Navy)</div>
+    </div>
+  </div>
+  <div class="ex"><strong>🎒 Pro děti:</strong> Průliv je jako úzký chodník. Lodě jedou v pruhu širokém jen 3 km — jako auta na dálnici. Na jedné straně stojí stráž (Írán). A ve vodě mohou být schované „nástrahy" (miny).</div>
+</section>
+
+<!-- 06 ACTORS -->
+<section id="s6">
+  <h2><span class="num">06</span> Kdo je kdo v konfliktu</h2><div class="divider"></div>
+  <div class="prose" style="margin-bottom:1.5rem">
+    <p>Krize v Hormuzském průlivu není souboj dvou zemí. Je to složitá šachovnice, na které se pohybuje desítka hráčů s různými zájmy. Někteří bojují, jiní se snaží přežít, další tiše profitují. Klikni na jednotlivé aktéry a zjisti, jakou roli hrají.</p>
+  </div>
+
+  <div class="at-tabs" id="atTabs">
+    <button class="at-tab ac" style="border-color:#c0392b;color:#c0392b" data-p="ir">🇮🇷 Írán</button>
+    <button class="at-tab" style="border-color:#2c5aa0;color:#2c5aa0" data-p="us">🇺🇸 USA</button>
+    <button class="at-tab" style="border-color:#1a6baa;color:#1a6baa" data-p="il">🇮🇱 Izrael</button>
+    <button class="at-tab" style="border-color:#27ae60;color:#27ae60" data-p="sa">🇸🇦 Saúd. Arábie</button>
+    <button class="at-tab" style="border-color:#e74c3c;color:#e74c3c" data-p="cn">🇨🇳 Čína</button>
+    <button class="at-tab" style="border-color:#2471a3;color:#2471a3" data-p="eu">🇪🇺 Evropa</button>
+    <button class="at-tab" style="border-color:#e67e22;color:#e67e22" data-p="gu">🏗️ Zálivové státy</button>
+  </div>
+  <div id="atPanels">
+    <div class="at-panel vis" id="p-ir"><h3>🇮🇷 Írán — Obránce s klíči od dveří</h3><p>Írán má nejdelší pobřeží Perského zálivu a ovládá celý severní břeh průlivu. Jeho hlavní zbraní nejsou konvenční armádní jednotky, ale Islámské revoluční gardy (IRGC) — elitní ozbrojená složka s vlastním námořnictvem, raketovými silami a zpravodajskou službou. IRGC disponuje tisíci námořních min, rychlými útočnými čluny, protilodními střelami a drony. Po zabití Nejvyššího vůdce Chameneího převzal moc jeho syn Mojtaba, který prohlásil, že průliv zůstane uzavřený. Írán strategicky povolil průjezd čínským lodím — odměna pro svého největšího odběratele ropy. Mluvčí IRGC vyhrožuje cenou ropy 200 dolarů za barel. Hlavní motivace Íránu je trojí: odstrašení od dalších úderů, ekonomický tlak na nepřítele a přežití režimu.</p></div>
+    <div class="at-panel" id="p-us"><h3>🇺🇸 USA — Útočník v pasti vlastního úspěchu</h3><p>Spojené státy zahájily operaci Epic Fury s ambiciózními cíli: zničit íránské rakety, námořnictvo a jaderný program. Za deset dní zasáhly přes 5 000 cílů a zničily více než 50 íránských lodí. Admirál Cooper prohlásil, že v Perském zálivu nezůstala ani jedna íránská loď na hladině. Jenže — a to je klíčové dilema — zničení íránského námořnictva neznamená, že průliv je bezpečný. IRGC stále disponuje minomet, drony a pobřežními raketami. Americké námořnictvo průliv nazývá „kill box" a odmítá zatím posílat konvoje. Trump slibuje eskorty „co nejdříve", zatímco ceny benzínu v USA stoupají k 4–5 dolarům za galon a strategické rezervy rychle klesají o 172 milionů barelů.</p></div>
+    <div class="at-panel" id="p-il"><h3>🇮🇱 Izrael — Spojenec, který roztočil kolotoč</h3><p>Izrael operaci nazval „Roaring Lion" (Řvoucí lev). Jednalo se o pokračování strategie z Dvanáctidenní války — ale tentokrát s rozhodujícím rozdílem: místo omezeného úderu na jaderné objekty šlo o likvidaci celého bezpečnostního aparátu režimu, včetně jeho nejvyššího vůdce. Izrael zasáhl velitelské struktury, raketové závody i jaderné objekty. Zároveň čelí odvetě ze dvou směrů — Hizballáh z Libanonu ostřeluje sever Izraele a Húsíové z Jemenu obnovili útoky v Rudém moři. Izraelské obranné systémy (Iron Dome, Arrow, David's Sling) zachytávají většinu raket, ale zásoby interceptorů se po dvou konfliktech v jednom roce nebezpečně tenčí.</p></div>
+    <div class="at-panel" id="p-sa"><h3>🇸🇦 Saúdská Arábie — Zasažená, ale ne sražená</h3><p>Saúdská Arábie se do konfliktu nezapojila jako útočník, ale stala se jeho obětí. Íránské rakety zasáhly Ras Tanuru — největší ropný terminál na světě. Království přesměrovalo část exportu přes ropovod East-West do přístavu Yanbu na Rudém moři, ale kapacita tohoto ropovodu zdaleka nestačí nahradit námořní trasy. Dne 13. března Saúdská Arábie snížila produkci o 20 procent poté, co musela uzavřít dvě velké off-shore pole včetně Safaniya, největšího ropného pole na moři na světě. Království se snaží balancovat: udržet vztahy s USA, neeskalovat s Íránem a přežít ekonomicky.</p></div>
+    <div class="at-panel" id="p-cn"><h3>🇨🇳 Čína — Tichá mocnost, která těží z chaosu</h3><p>Čína je v unikátní pozici. Jako největší světový dovozce ropy a hlavní odběratel íránského exportu získala od Íránu výjimku z blokády — čínské lodě průlivem proplují. Loď Iron Maiden proplula 5. března se signálem „CHINA OWNER". Čína veřejně zdůrazňuje nutnost „chránit globální námořní trasy" a vyzývá ke zdrženlivosti, ale vojensky se neangažuje. De facto profituje: kupuje levnější íránskou ropu se slevou, zatímco její konkurenti (Japonsko, Jižní Korea, Evropa) platí tržní prémii. Kreml naznačuje americko-ruské rozhovory o stabilizaci trhů — ale Čína zatím sleduje a čeká.</p></div>
+    <div class="at-panel" id="p-eu"><h3>🇪🇺 Evropa — Pozdní záchranáři</h3><p>Evropa reaguje vojensky i diplomaticky. Francouzský prezident Macron 9. března oznámil eskortní misi v rámci operace Aspides, původně vytvořené pro ochranu lodí v Rudém moři. Francie posílá tucet válečných lodí, včetně dvou fregat přímo k průlivu. Velká Británie, Německo a Itálie se připojují. Norsko zakázalo svým obchodním lodím vstup do průlivu. Evropa je zasažena především výpadkem LNG z Kataru — ceny plynu prudce rostou. Diplomaticky se EU snaží o příměří, ale nemá na íránský režim páky, které by mohly fungovat v situaci, kdy je země pod masivním bombardováním.</p></div>
+    <div class="at-panel" id="p-gu"><h3>🏗️ Zálivové státy — Uvězněni ve vlastním bohatství</h3><p>Pro Katar, Kuvajt, Bahrajn a Spojené arabské emiráty je současná situace noční můrou. Katar — největší světový vývozce LNG — musel 2. března zastavit produkci a 4. března vyhlásit force majeure na dodávky plynu, čímž porušil smlouvy se zákazníky po celém světě. V zálivu uvázlo přes 300 lodí, které nemohou odplout. Ropné zásobníky v celém regionu se plní až po okraj — a když nejde exportovat, musí se zastavit i těžba. Katarský ministr energetiky Saad al-Kaabi v 6. března varoval, že pokud válka bude pokračovat, další producenti budou nuceni vyhlásit force majeure, a „to srazí světové ekonomiky na kolena". Kuvajt je navíc přímo zasažen vojensky — dron potopil tanker 800 km od průlivu v kuvajstském přístavu.</p></div>
+  </div>
+</section>
+
+<!-- 07 CRISIS NOW -->
+<section id="s7">
+  <h2><span class="num">07</span> Stav krize — 14. března 2026</h2><div class="divider"></div>
+
+  <div class="chapter-intro">Čtrnáctý den. Průlivem neproplula ani jedna obchodní loď. Je to přesně tak dlouho, jako trvala Dvanáctidenní válka v červnu 2025 — jenže tentokrát není na obzoru příměří a škody rostou geometrickou řadou.</div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num">~0</div><div class="stat-label">Tankerů/den (norm. 14)</div></div>
+    <div class="stat-card"><div class="stat-num gold">$92–100</div><div class="stat-label">Brent (z $71)</div></div>
+    <div class="stat-card"><div class="stat-num">300+</div><div class="stat-label">Lodí uvázlých</div></div>
+    <div class="stat-card"><div class="stat-num blue">400M</div><div class="stat-label">Barelů z rezerv</div></div>
+    <div class="stat-card"><div class="stat-num green">–10M</div><div class="stat-label">b/d produkce</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--accent)">14</div><div class="stat-label">Dní od Epic Fury</div></div>
+  </div>
+
+  <div class="prose">
+    <p>Mezinárodní energetická agentura (IEA) to říká jednoznačně: jde o největší narušení dodávek ropy v historii. Ani ropný embargo v roce 1973, ani invaze do Kuvajtu v roce 1990 nezpůsobily tak masivní a okamžitý výpadek. Toky ropy přes Hormuz klesly z 20 milionů barelů denně na prakticky nulu. Zálivové státy musely snížit produkci o více než 10 milionů barelů denně, protože zásobníky jsou plné a lodě nemohou odplout.</p>
+    <p>Reakce světa přišla bezprecedentní: 32 členských zemí IEA se jednomyslně shodlo na uvolnění 400 milionů barelů ze strategických rezerv — to je zhruba čtyři dny globální spotřeby. Spojené státy přispívají 172 miliony barelů ze svého Strategického ropného zásobníku (SPR). Japonsko uvolňuje 80 milionů. Ale analytici varují, že to je jen náplast: při výpadku 15 milionů barelů denně vydrží tyto zásoby pouhé týdny, ne měsíce.</p>
+    <p>Dopady se šíří jako vlny od epicentra. Cena ropy Brent vyletěla z 71 na téměř 120 dolarů za barel, pak klesla na asi 92, ale znovu stoupla nad 100 po prohlášení nového íránského vůdce. Benzín v Kalifornii překonal 5 dolarů za galon. Ceny hnojiv vzrostly o 43 procent. Kontejnerové společnosti přesměrovaly lodě kolem Afriky, což prodlužuje dodací lhůty o tři týdny a zvyšuje přepravní náklady. A to je teprve začátek — skutečný dopad na supermarkety, továrny a zemědělství se projeví za dva až pět týdnů.</p>
+  </div>
+
+  <div class="ex exw" style="margin-top:1rem"><strong>🎒 Jednoduše řečeno:</strong> Představ si, že na hlavní dálnici do města havaroval náklaďák a zablokoval všechny pruhy. Záchranáři otevřeli záložní silnici, ale ta je úzká a pojede se po ní pomalu. Mezitím v obchodech docházejí zásoby. Stát otevřel sklady s nouzovými zásobami, ale ty nejsou nekonečné.</div>
+  <div class="map-wrap"><svg viewBox="0 0 800 280" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto"><rect width="800" height="280" fill="#0a0e17"/><text x="400" y="22" fill="#8b9cb5" font-size="11" text-anchor="middle" font-family="'Playfair Display'" font-style="italic">Dominový efekt uzavření průlivu</text><circle cx="400" cy="140" r="18" fill="rgba(230,57,70,.25)"/><circle cx="400" cy="140" r="8" fill="#e63946" opacity=".8"/><text x="400" y="144" fill="white" font-size="8" font-family="'JetBrains Mono'" text-anchor="middle" font-weight="700">HORMUZ</text><circle cx="400" cy="140" r="18" fill="none" stroke="#e63946" stroke-width="1" opacity=".4"><animate attributeName="r" values="18;110" dur="3s" repeatCount="indefinite"/><animate attributeName="opacity" values=".4;0" dur="3s" repeatCount="indefinite"/></circle><circle cx="400" cy="140" r="18" fill="none" stroke="#d4a017" stroke-width="1" opacity=".3"><animate attributeName="r" values="18;110" dur="3s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values=".3;0" dur="3s" begin="1s" repeatCount="indefinite"/></circle><g><circle cx="170" cy="55" r="22" fill="rgba(212,160,23,.12)" stroke="#d4a017"/><text x="170" y="52" fill="#d4a017" font-size="14" text-anchor="middle">🛢️</text><text x="170" y="66" fill="#e8e6e3" font-size="8" text-anchor="middle" font-weight="600">Cena ropy</text><text x="170" y="76" fill="#e63946" font-size="8" text-anchor="middle" font-family="'JetBrains Mono'">+40 %</text></g><line x1="198" y1="68" x2="382" y2="132" stroke="#d4a017" stroke-width=".5" stroke-dasharray="3 2" opacity=".3"/><g><circle cx="630" cy="55" r="22" fill="rgba(230,57,70,.1)" stroke="#e63946"/><text x="630" y="52" fill="#e63946" font-size="14" text-anchor="middle">⛽</text><text x="630" y="66" fill="#e8e6e3" font-size="8" text-anchor="middle" font-weight="600">Benzín USA</text><text x="630" y="76" fill="#e63946" font-size="8" text-anchor="middle" font-family="'JetBrains Mono'">$5+/galon</text></g><line x1="602" y1="68" x2="418" y2="132" stroke="#e63946" stroke-width=".5" stroke-dasharray="3 2" opacity=".3"/><g><circle cx="110" cy="195" r="22" fill="rgba(42,157,143,.1)" stroke="#2a9d8f"/><text x="110" y="192" fill="#2a9d8f" font-size="14" text-anchor="middle">🌾</text><text x="110" y="206" fill="#e8e6e3" font-size="8" text-anchor="middle" font-weight="600">Hnojiva</text><text x="110" y="216" fill="#f4a261" font-size="8" text-anchor="middle" font-family="'JetBrains Mono'">+43 %</text></g><line x1="138" y1="188" x2="383" y2="148" stroke="#2a9d8f" stroke-width=".5" stroke-dasharray="3 2" opacity=".3"/><g><circle cx="690" cy="195" r="22" fill="rgba(244,162,97,.1)" stroke="#f4a261"/><text x="690" y="192" fill="#f4a261" font-size="14" text-anchor="middle">🏭</text><text x="690" y="206" fill="#e8e6e3" font-size="8" text-anchor="middle" font-weight="600">LNG / hliník</text><text x="690" y="216" fill="#f4a261" font-size="8" text-anchor="middle" font-family="'JetBrains Mono'">-20 %</text></g><line x1="662" y1="188" x2="417" y2="148" stroke="#f4a261" stroke-width=".5" stroke-dasharray="3 2" opacity=".3"/><g><circle cx="300" cy="255" r="22" fill="rgba(45,126,199,.1)" stroke="#2d7ec7"/><text x="300" y="252" fill="#2d7ec7" font-size="14" text-anchor="middle">📦</text><text x="300" y="266" fill="#e8e6e3" font-size="8" text-anchor="middle" font-weight="600">Kontejnery</text><text x="300" y="276" fill="#f4a261" font-size="7" text-anchor="middle">přes Afriku +3 týdny</text></g><line x1="318" y1="238" x2="392" y2="155" stroke="#2d7ec7" stroke-width=".5" stroke-dasharray="3 2" opacity=".3"/><g><circle cx="500" cy="255" r="22" fill="rgba(255,255,255,.04)" stroke="#8b9cb5"/><text x="500" y="252" fill="#8b9cb5" font-size="14" text-anchor="middle">📉</text><text x="500" y="266" fill="#e8e6e3" font-size="8" text-anchor="middle" font-weight="600">Globální GDP</text><text x="500" y="276" fill="#e63946" font-size="7" text-anchor="middle">–0.5 až –1.5 %</text></g><line x1="485" y1="236" x2="408" y2="155" stroke="#8b9cb5" stroke-width=".5" stroke-dasharray="3 2" opacity=".3"/></svg></div>
+</section>
+
+<!-- 08 ECONOMICS -->
+<section id="s8e">
+  <h2><span class="num">08</span> Ekonomická analýza</h2><div class="divider"></div>
+  <p class="section-lead">Co říkají čísla — vývoj ceny ropy, šok na straně nabídky a mechanismus, kterým se krize šíří do ekonomiky.</p>
+
+  <div class="prose">
+    <p>Abychom pochopili dopad krize, musíme se podívat na základní ekonomický mechanismus. Ropa je komodita, jejíž cena se řídí nabídkou a poptávkou. Před 28. únorem 2026 byl trh zhruba v rovnováze — svět spotřebovával asi 103 milionů barelů denně a přibližně tolik se jich i produkovalo. Uzavření Hormuzu okamžitě vyřadilo asi 15 milionů barelů denně z nabídky — to je asi 15 % globální produkce. Poptávka se tak rychle přizpůsobit nemůže — lidé stále potřebují benzín do aut, naftu do kamionů a kerosin do letadel. Výsledkem je prudký nárůst ceny.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2rem 0 1rem;font-size:1.2rem">Vývoj ceny ropy Brent ($/barel)</h3>
+  <div class="map-wrap" style="padding:0"><svg id="priceChart" viewBox="0 0 820 340" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+    <defs>
+      <linearGradient id="prG" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#e63946" stop-opacity=".3"/><stop offset="100%" stop-color="#e63946" stop-opacity="0"/></linearGradient>
+      <clipPath id="prClip"><rect x="60" y="20" width="720" height="260" /></clipPath>
+    </defs>
+    <rect width="820" height="340" fill="#0a0e17"/>
+    <!-- Grid -->
+    <g stroke="rgba(255,255,255,.06)" stroke-width="1">
+      <line x1="60" y1="56" x2="780" y2="56"/><line x1="60" y1="108" x2="780" y2="108"/>
+      <line x1="60" y1="160" x2="780" y2="160"/><line x1="60" y1="212" x2="780" y2="212"/>
+      <line x1="60" y1="264" x2="780" y2="264"/>
+    </g>
+    <!-- Y axis labels -->
+    <text x="52" y="60" fill="#8b9cb5" font-size="10" font-family="'JetBrains Mono'" text-anchor="end">$120</text>
+    <text x="52" y="112" fill="#8b9cb5" font-size="10" font-family="'JetBrains Mono'" text-anchor="end">$100</text>
+    <text x="52" y="164" fill="#8b9cb5" font-size="10" font-family="'JetBrains Mono'" text-anchor="end">$80</text>
+    <text x="52" y="216" fill="#8b9cb5" font-size="10" font-family="'JetBrains Mono'" text-anchor="end">$60</text>
+    <text x="52" y="268" fill="#8b9cb5" font-size="10" font-family="'JetBrains Mono'" text-anchor="end">$40</text>
+    <!-- X axis labels -->
+    <text x="110" y="295" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">Led 2025</text>
+    <text x="260" y="295" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">Čer 2025</text>
+    <text x="410" y="295" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">Říj 2025</text>
+    <text x="560" y="295" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">Led 2026</text>
+    <text x="710" y="295" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">Bře 2026</text>
+    <!-- Price line: ~$75 Jan'25, spike to ~$80 Jun'25 (12d war), back to ~$70, then $71 late Feb, then $77→$120→$92→$100 -->
+    <g clip-path="url(#prClip)">
+      <path d="M80,148 L140,152 L200,155 L240,148 L260,130 L275,136 L290,155 L340,160 L400,165 L460,168 L520,165 L560,162 L600,160 L640,158 L660,155 L680,60 L700,38 L720,75 L740,68 L755,55 L770,75" fill="url(#prG)" stroke="none"/>
+      <path id="priceLine" d="M80,148 L140,152 L200,155 L240,148 L260,130 L275,136 L290,155 L340,160 L400,165 L460,168 L520,165 L560,162 L600,160 L640,158 L660,155 L680,60 L700,38 L720,75 L740,68 L755,55 L770,75" fill="none" stroke="#e63946" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1500" stroke-dashoffset="1500">
+        <animate attributeName="stroke-dashoffset" from="1500" to="0" dur="3s" fill="freeze" begin="0.5s"/>
+      </path>
+    </g>
+    <!-- Event markers -->
+    <line x1="260" y1="30" x2="260" y2="270" stroke="rgba(230,57,70,.2)" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="263" y="38" fill="#e63946" font-size="8" font-family="'JetBrains Mono'">12denní válka</text>
+    <line x1="660" y1="30" x2="660" y2="270" stroke="rgba(230,57,70,.4)" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="663" y="38" fill="#e63946" font-size="8" font-family="'JetBrains Mono'" font-weight="700">Epic Fury</text>
+    <text x="663" y="48" fill="#e63946" font-size="7" font-family="'JetBrains Mono'">28. 2. 2026</text>
+    <!-- Peak label -->
+    <circle cx="700" cy="38" r="4" fill="#e63946"/>
+    <text x="702" y="32" fill="white" font-size="9" font-family="'JetBrains Mono'" font-weight="700">$120</text>
+    <!-- Current label -->
+    <circle cx="770" cy="75" r="4" fill="#f4a261"/>
+    <text x="775" y="72" fill="#f4a261" font-size="9" font-family="'JetBrains Mono'" font-weight="700">~$95</text>
+    <!-- Legend -->
+    <text x="400" y="325" fill="#8b9cb5" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Zdroj: IEA, Bloomberg · Aktualizováno 14. 3. 2026</text>
+  </svg></div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2.5rem 0 1rem;font-size:1.2rem">Nabídka vs. poptávka — šokový diagram</h3>
+  <div class="prose" style="margin-bottom:1.5rem">
+    <p>Následující diagram ukazuje základní ekonomický princip toho, co se děje. <em>Křivka nabídky</em> (S) se prudce posunula doleva — náhle je na trhu o 15 milionů barelů denně méně. <em>Křivka poptávky</em> (D) se téměř nezměnila, protože spotřeba ropy je krátkodobě nepružná — lidé nemohou ze dne na den přestat jezdit autem nebo přestat topit. Výsledek: nová rovnováha za mnohem vyšší cenu a při nižším objemu.</p>
+  </div>
+  <div class="map-wrap" style="padding:0"><svg id="sdChart" viewBox="0 0 700 420" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+    <rect width="700" height="420" fill="#0a0e17"/>
+    <!-- Axes -->
+    <line x1="90" y1="40" x2="90" y2="340" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+    <line x1="90" y1="340" x2="620" y2="340" stroke="rgba(255,255,255,.2)" stroke-width="1.5"/>
+    <text x="50" y="195" fill="#8b9cb5" font-size="12" font-family="'Lora',serif" text-anchor="middle" transform="rotate(-90,50,195)">Cena ($/barel)</text>
+    <text x="355" y="380" fill="#8b9cb5" font-size="12" font-family="'Lora',serif" text-anchor="middle">Množství (mil. barelů/den)</text>
+    <!-- X axis ticks -->
+    <text x="150" y="358" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">80</text>
+    <text x="260" y="358" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">90</text>
+    <text x="370" y="358" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">100</text>
+    <text x="480" y="358" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="middle">110</text>
+    <!-- Y axis ticks -->
+    <text x="80" y="300" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">$50</text>
+    <text x="80" y="230" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">$75</text>
+    <text x="80" y="160" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">$100</text>
+    <text x="80" y="90" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">$125</text>
+
+    <!-- Demand curve (D) - steep, inelastic -->
+    <path d="M310,60 Q340,140 370,230 Q390,290 410,330" fill="none" stroke="#2d7ec7" stroke-width="2.5" stroke-linecap="round"/>
+    <text x="415" y="328" fill="#2d7ec7" font-size="13" font-family="'Playfair Display',serif" font-weight="700" font-style="italic">D</text>
+    <text x="398" y="345" fill="rgba(45,126,199,.5)" font-size="8" font-family="'Source Sans 3',sans-serif">poptávka</text>
+
+    <!-- Original Supply curve (S₁) -->
+    <path d="M130,310 Q220,280 340,220 Q420,180 530,100" fill="none" stroke="rgba(42,157,143,.35)" stroke-width="2" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <text x="535" y="96" fill="rgba(42,157,143,.5)" font-size="13" font-family="'Playfair Display',serif" font-weight="700" font-style="italic">S₁</text>
+    <text x="540" y="110" fill="rgba(42,157,143,.35)" font-size="8" font-family="'Source Sans 3',sans-serif">před krizí</text>
+
+    <!-- New Supply curve (S₂) - shifted left -->
+    <path id="s2curve" d="M100,310 Q160,280 240,220 Q310,180 400,100" fill="none" stroke="#2a9d8f" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="600" stroke-dashoffset="600">
+      <animate attributeName="stroke-dashoffset" from="600" to="0" dur="2s" fill="freeze" begin="1s"/>
+    </path>
+    <text x="405" y="96" fill="#2a9d8f" font-size="13" font-family="'Playfair Display',serif" font-weight="700" font-style="italic" opacity="0">S₂
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="2.5s"/>
+    </text>
+    <text x="410" y="110" fill="rgba(42,157,143,.6)" font-size="8" font-family="'Source Sans 3',sans-serif" opacity="0">po uzavření
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="2.5s"/>
+    </text>
+
+    <!-- Shift arrow -->
+    <path d="M430,150 L340,150" fill="none" stroke="#e63946" stroke-width="2" marker-end="url(#arrowR)" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="2s"/>
+    </path>
+    <defs><marker id="arrowR" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#e63946"/></marker></defs>
+    <text x="380" y="142" fill="#e63946" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle" font-weight="600" opacity="0">–15M b/d
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="2s"/>
+    </text>
+
+    <!-- Original equilibrium E₁ -->
+    <circle cx="370" cy="225" r="5" fill="none" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/>
+    <text x="378" y="240" fill="rgba(255,255,255,.4)" font-size="10" font-family="'JetBrains Mono'" font-weight="500">E₁ (~$71)</text>
+    <!-- Dashed lines to axes -->
+    <line x1="90" y1="225" x2="370" y2="225" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="4 3"/>
+    <line x1="370" y1="225" x2="370" y2="340" stroke="rgba(255,255,255,.1)" stroke-width="1" stroke-dasharray="4 3"/>
+
+    <!-- New equilibrium E₂ -->
+    <circle cx="330" cy="155" r="6" fill="#e63946" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="3s"/>
+    </circle>
+    <text x="338" y="150" fill="#e63946" font-size="11" font-family="'JetBrains Mono'" font-weight="700" opacity="0">E₂ (~$95–100)
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="3s"/>
+    </text>
+    <!-- Dashed lines to axes from E₂ -->
+    <line x1="90" y1="155" x2="330" y2="155" stroke="rgba(230,57,70,.2)" stroke-width="1" stroke-dasharray="4 3" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="3s"/>
+    </line>
+    <line x1="330" y1="155" x2="330" y2="340" stroke="rgba(230,57,70,.2)" stroke-width="1" stroke-dasharray="4 3" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="3s"/>
+    </line>
+
+    <!-- Price increase arrow -->
+    <path d="M82,222 L82,158" fill="none" stroke="#e63946" stroke-width="2.5" marker-end="url(#arrowR)" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="3.5s"/>
+    </path>
+    <text x="72" y="190" fill="#e63946" font-size="9" font-family="'JetBrains Mono'" text-anchor="end" transform="rotate(-90,72,190)" opacity="0">+40 %
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="3.5s"/>
+    </text>
+
+    <!-- Legend box -->
+    <rect x="440" y="260" width="220" height="65" rx="4" fill="rgba(0,0,0,.4)" stroke="rgba(255,255,255,.06)"/>
+    <text x="455" y="280" fill="#8b9cb5" font-size="9" font-family="'Source Sans 3',sans-serif" font-weight="600">Krátkodobá nepružnost poptávky</text>
+    <text x="455" y="295" fill="rgba(255,255,255,.4)" font-size="8" font-family="'Lora',serif">Lidé nemohou okamžitě omezit</text>
+    <text x="455" y="308" fill="rgba(255,255,255,.4)" font-size="8" font-family="'Lora',serif">spotřebu → cena prudce roste</text>
+
+    <text x="350" y="405" fill="#8b9cb5" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Zjednodušený model nabídky a poptávky na globálním ropném trhu</text>
+  </svg></div>
+
+  <div class="prose" style="margin-top:1.5rem">
+    <p><strong>Proč cena vzrostla „jen" o 40 % a ne o 100 %?</strong> Tři důvody. Za prvé, trhy zahrnuly do ceny očekávání, že blokáda nebude trvat věčně. Za druhé, IEA uvolnila 400 milionů barelů ze strategických rezerv — to signalizovalo, že vlády nenechají trhy bez zásahu. Za třetí, producenti mimo záliv (USA, Rusko, Norsko, Brazílie, Kanada) zvýšili těžbu na maximum, což částečně pokrývá výpadek.</p>
+    <p>Ale strategické rezervy nejsou nekonečné. Při výpadku 15 milionů barelů denně a uvolnění 400 milionů barelů vydrží tato záplata zhruba 26 dní. Poté — pokud se průliv neotevře — hrozí dramatická eskalace cen, jakou svět nezažil od ropných šoků 70. let.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2.5rem 0 1rem;font-size:1.2rem">Strategické rezervy — jak rychle se vyčerpávají?</h3>
+  <div class="map-wrap" style="padding:0"><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+    <rect width="700" height="300" fill="#0a0e17"/>
+    <text x="350" y="25" fill="#8b9cb5" font-size="11" font-family="'Playfair Display',serif" text-anchor="middle" font-style="italic">Zbývající strategické rezervy IEA (1 200 mil. barelů)</text>
+    <!-- Tank visualization -->
+    <g transform="translate(80, 50)">
+      <!-- Tank outline -->
+      <rect x="0" y="0" width="540" height="200" rx="10" fill="rgba(255,255,255,.03)" stroke="rgba(255,255,255,.1)" stroke-width="1.5"/>
+      <!-- Fill level (current ~67%) -->
+      <rect x="3" y="66" width="534" height="131" rx="8" fill="rgba(42,157,143,.12)">
+        <animate attributeName="height" from="197" to="131" dur="2s" fill="freeze" begin="0.5s"/>
+        <animate attributeName="y" from="3" to="66" dur="2s" fill="freeze" begin="0.5s"/>
+      </rect>
+      <!-- Markers -->
+      <line x1="0" y1="0" x2="555" y2="0" stroke="rgba(255,255,255,.08)" stroke-width="1" stroke-dasharray="3 3"/>
+      <text x="560" y="5" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'">100 % (1 200M b)</text>
+      <line x1="0" y1="66" x2="555" y2="66" stroke="rgba(230,57,70,.3)" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="560" y="71" fill="#e63946" font-size="9" font-family="'JetBrains Mono'" font-weight="600">67 % dnes</text>
+      <text x="560" y="82" fill="#e63946" font-size="8" font-family="'JetBrains Mono'">(po uvolnění 400M)</text>
+      <line x1="0" y1="140" x2="555" y2="140" stroke="rgba(244,162,97,.3)" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="560" y="145" fill="#f4a261" font-size="9" font-family="'JetBrains Mono'">30 % za ~20 dní</text>
+      <line x1="0" y1="180" x2="555" y2="180" stroke="rgba(230,57,70,.5)" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="560" y="185" fill="#e63946" font-size="9" font-family="'JetBrains Mono'" font-weight="700">10 % = kritická mez</text>
+      <!-- Time markers inside -->
+      <text x="270" y="110" fill="rgba(42,157,143,.6)" font-size="22" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700">~26 dní</text>
+      <text x="270" y="130" fill="rgba(42,157,143,.4)" font-size="11" font-family="'Source Sans 3',sans-serif" text-anchor="middle">než uvolněných 400M doplní výpadek</text>
+      <text x="270" y="168" fill="rgba(244,162,97,.5)" font-size="10" font-family="'Source Sans 3',sans-serif" text-anchor="middle">poté začne skutečný nedostatek</text>
+    </g>
+    <text x="350" y="285" fill="#8b9cb5" font-size="8" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Při výpadku ~15 mil. b/d a spotřebě rezerv 400 mil. b · Zjednodušeno pro ilustraci</text>
+  </svg></div>
+
+  <div class="ex"><strong>🎒 Jednoduše řečeno:</strong> Představ si, že máš v lednici jídlo na týden (= strategické rezervy). Normálně chodíš každý den do obchodu, ale obchod je teď zavřený (= průliv). Jíš ze zásob — ale za týden ti dojdou. Buď se obchod otevře, nebo budeš mít problém.</div>
+</section>
+
+<!-- 09 EUROPE -->
+<section id="s9eu">
+  <h2><span class="num">09</span> Co to znamená pro Evropu</h2><div class="divider"></div>
+  <p class="section-lead">Kontinent, který si myslel, že energetickou krizi má za sebou, stojí před novou.</p>
+
+  <div class="chapter-intro">Když v únoru 2022 Rusko napadlo Ukrajinu, Evropa prošla bolestivou lekcí o závislosti na importované energii. Čtyři roky nato se opakuje stejný scénář — jen s jinými aktéry a v jiné geografii. A tentokrát může být dopad ještě tvrdší, protože Evropa vstoupila do krize s výrazně nižšími zásobami plynu, než měla v předchozích letech.</div>
+
+  <div class="prose">
+    <p><strong>Plyn je hlavní zranitelnost.</strong> Evropa odešla od ruského plynu, ale nezmenšila svou závislost na dovozu — pouze přesměrovala odběr k jiným dodavatelům. Jedním z klíčových nových zdrojů se stal zkapalněný zemní plyn (LNG), přepravovaný tankery ze zálivu, především z Kataru. A právě katarský LNG musí projít Hormuzským průlivem — žádná jiná cesta neexistuje. Katar zastavil veškerou produkci plynu 2. března a vyhlásil force majeure na dodávky. Pro Evropu to znamená, že se v jednu chvíli odpojil celý pilíř její nové plynárenské strategie.</p>
+
+    <p>Čísla to potvrzují. Evropské ceny plynu (holandský TTF benchmark) se během prvních 48 hodin po začátku konfliktu téměř zdvojnásobily — z přibližně 31 EUR/MWh na téměř 56 EUR/MWh. A to je teprve začátek. Podle analytiků Goldman Sachs by prodloužení blokády průlivu na více než dva měsíce pravděpodobně vyhnalo evropské ceny plynu nad 100 EUR/MWh — úroveň, kterou Evropa naposledy zažila na vrcholu energetické krize v roce 2022.</p>
+
+    <p><strong>Zásoby plynu jsou na nejnižší úrovni za poslední roky.</strong> Evropa vstoupila do krize s pouhými 46 miliardami kubických metrů plynu v zásobnících — oproti 60 miliardám v roce 2025 a 77 miliardám v roce 2024. Naplňování zásobníků na zimu 2026/2027, které by normálně probíhalo právě nyní na jaře, je ohroženo. Pokud budou dodávky LNG narušeny měsíce, Evropa se může ocitnout v situaci, kdy vstoupí do příští zimy s kriticky nízkými zásobami.</p>
+
+    <p><strong>Dopad na ceny u pumpy a v obchodech.</strong> Nafta na evropských čerpacích stanicích začala zdražovat okamžitě — v Irsku o 3 procenta během prvního týdne, v Německu kolísavě, ale s jasným trendem nahoru. Organizace IRU (Mezinárodní unie silniční dopravy) varuje, že OPEC dodává 26 procent ropy a 15 procent motorové nafty spotřebované v EU — a většina této produkce nemůže kvůli blokádě Hormuzu opustit záliv. Vyšší náklady na dopravu se promítnou do cen potravin, průmyslových výrobků a dalšího zboží s obvyklým zpožděním dvou až pěti týdnů.</p>
+
+    <p><strong>Inflace a centrální banky.</strong> Pro Evropskou centrální banku je to noční můra. Inflace v eurozóně se v posledních měsících konečně blížila cílovým 2 procentům. Nyní hrozí, že energetický šok inflaci znovu roztočí — přesně jako v roce 2022. Analytici Economics Observatory upozorňují, že dopad na ceny plynu v Evropě je tentokrát „ještě výraznější" než během Dvanáctidenní války v červnu 2025. ECB bude muset zvažovat, zda pokračovat ve snižování úrokových sazeb (které ekonomika potřebuje pro růst), nebo je zmrazit kvůli hrozbě nové inflační vlny. Obojí najednou nejde.</p>
+
+    <p><strong>Průmysl a konkurenceschopnost.</strong> Vysoké ceny energie jsou pro evropský průmysl — už tak oslabený energetickou krizí z let 2022–2023 — další rána. Energeticky náročná odvětví jako výroba chemikálií, skla, keramiky, oceli a hliníku se ocitají pod tlakem. Bruegel, přední evropský ekonomický think-tank, varuje, že Evropa si „pouze přesměrovala závislost z Ruska na jiné dodavatele, především na USA" — ale strukturální zranitelnost vůči geopolitickým šokům zůstala stejná. Jediným trvalým řešením je podle analytiků zrychlení přechodu na obnovitelné zdroje a snížení závislosti na importovaných fosilních palivech.</p>
+
+    <p><strong>Vojenská a diplomatická reakce.</strong> Evropa reaguje i vojensky. Francie vyslala eskortní flotilu (včetně dvou fregat) v rámci operace Aspides, původně zřízené pro ochranu lodí v Rudém moři. Velká Británie, Německo a Itálie se připojují. Norsko zakázalo svým obchodním lodím vstup do průlivu. Diplomaticky se EU snaží o příměří — ale nemá na Írán přímý vliv, a v situaci, kdy USA a Izrael pokračují v bombardování, jsou možnosti omezené. Evropa se opět ocitá v pozici, kde nemůže ovlivnit příčinu krize, ale plně nese její důsledky.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card"><div class="stat-num" style="color:var(--accent)">2×</div><div class="stat-label">Zdražení plynu TTF za 48 h</div></div>
+    <div class="stat-card"><div class="stat-num gold">46</div><div class="stat-label">mld. m³ plynu v zásobnících (vs. 77 v 2024)</div></div>
+    <div class="stat-card"><div class="stat-num" style="color:var(--accent)">100+</div><div class="stat-label">EUR/MWh pokud blokáda >2 měsíce</div></div>
+    <div class="stat-card"><div class="stat-num blue">26 %</div><div class="stat-label">ropy v EU pochází z OPEC</div></div>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2.5rem 0 1rem;font-size:1.2rem">Odkud Evropa dováží ropu (2025)</h3>
+  <div class="prose" style="margin-bottom:1rem"><p>Následující diagram ukazuje, odkud EU dovážela ropu v roce 2025. Po odříznutí od ruské ropy v roce 2022 se Evropa přeorientovala především na Norsko, USA a Kazachstán. Přímý podíl zemí Perského zálivu (Irák, Saúdská Arábie, SAE, Kuvajt) je kolem 12–15 procent — ale protože cena ropy se určuje na globálním trhu, zdražení dopadá na 100 procent dovozů.</p></div>
+
+  <div class="map-wrap" style="padding:0"><svg viewBox="0 0 800 400" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+    <rect width="800" height="400" fill="#0a0e17"/>
+    <text x="400" y="28" fill="#8b9cb5" font-size="12" font-family="'Playfair Display',serif" text-anchor="middle" font-style="italic">Import ropy do EU podle zdroje (námořní doprava, 2025)</text>
+    <text x="400" y="44" fill="rgba(139,156,181,.5)" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Zdroj: Eurostat, Banchero Costa · Celkem ~461 mil. tun/rok</text>
+
+    <!-- Horizontal bars -->
+    <g transform="translate(185, 65)">
+      <!-- N. Africa -->
+      <text x="-8" y="15" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">Sev. Afrika</text>
+      <rect x="0" y="4" width="0" height="22" rx="3" fill="#e67e22" opacity=".85"><animate attributeName="width" from="0" to="336" dur="1.5s" fill="freeze" begin="0.3s"/></rect>
+      <text x="342" y="19" fill="#f4a261" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="1.5s"/>19.8 %</text>
+
+      <!-- North Sea -->
+      <text x="-8" y="50" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">Norsko + UK</text>
+      <rect x="0" y="39" width="0" height="22" rx="3" fill="#2980b9" opacity=".85"><animate attributeName="width" from="0" to="321" dur="1.5s" fill="freeze" begin="0.5s"/></rect>
+      <text x="327" y="54" fill="#3498db" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="1.7s"/>18.9 %</text>
+
+      <!-- USA -->
+      <text x="-8" y="85" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">USA</text>
+      <rect x="0" y="74" width="0" height="22" rx="3" fill="#2c5aa0" opacity=".85"><animate attributeName="width" from="0" to="239" dur="1.5s" fill="freeze" begin="0.7s"/></rect>
+      <text x="245" y="89" fill="#4a90d9" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="1.9s"/>14.1 %</text>
+
+      <!-- Russia -->
+      <text x="-8" y="120" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">Rusko*</text>
+      <rect x="0" y="109" width="0" height="22" rx="3" fill="#7f8c8d" opacity=".7"><animate attributeName="width" from="0" to="224" dur="1.5s" fill="freeze" begin="0.9s"/></rect>
+      <text x="230" y="124" fill="#95a5a6" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="2.1s"/>13.2 %</text>
+
+      <!-- GULF STATES - highlighted -->
+      <text x="-8" y="155" fill="var(--accent)" font-size="11" font-family="'Lora',serif" text-anchor="end" font-weight="600">Perský záliv</text>
+      <rect x="0" y="144" width="0" height="22" rx="3" fill="#e63946" opacity=".8"><animate attributeName="width" from="0" to="204" dur="1.5s" fill="freeze" begin="1.1s"/></rect>
+      <text x="210" y="159" fill="#e63946" font-size="11" font-family="'JetBrains Mono'" font-weight="700" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="2.3s"/>~12 % ⚠️</text>
+      <text x="280" y="159" fill="rgba(230,57,70,.5)" font-size="9" font-family="'Source Sans 3',sans-serif" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="2.3s"/>Irák, SA, SAE, Kuvajt</text>
+
+      <!-- W Africa -->
+      <text x="-8" y="190" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">Záp. Afrika</text>
+      <rect x="0" y="179" width="0" height="22" rx="3" fill="#27ae60" opacity=".7"><animate attributeName="width" from="0" to="153" dur="1.5s" fill="freeze" begin="1.3s"/></rect>
+      <text x="159" y="194" fill="#2ecc71" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="2.5s"/>~9 %</text>
+
+      <!-- Brazil -->
+      <text x="-8" y="225" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">Brazílie</text>
+      <rect x="0" y="214" width="0" height="22" rx="3" fill="#8e44ad" opacity=".7"><animate attributeName="width" from="0" to="119" dur="1.5s" fill="freeze" begin="1.5s"/></rect>
+      <text x="125" y="229" fill="#9b59b6" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="2.7s"/>~7 %</text>
+
+      <!-- Others -->
+      <text x="-8" y="260" fill="#e8e6e3" font-size="11" font-family="'Lora',serif" text-anchor="end">Ostatní</text>
+      <rect x="0" y="249" width="0" height="22" rx="3" fill="#555" opacity=".6"><animate attributeName="width" from="0" to="102" dur="1.5s" fill="freeze" begin="1.7s"/></rect>
+      <text x="108" y="264" fill="#888" font-size="11" font-family="'JetBrains Mono'" opacity="0"><animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="2.9s"/>~6 %</text>
+    </g>
+
+    <!-- Annotation: blocked -->
+    <rect x="175" y="199" width="440" height="32" rx="4" fill="rgba(230,57,70,.06)" stroke="rgba(230,57,70,.2)" stroke-width="1" stroke-dasharray="4 3"/>
+    <text x="185" y="387" fill="rgba(139,156,181,.4)" font-size="8" font-family="'Source Sans 3',sans-serif">* Rusko: vč. kazašské ropy přes ruské přístavy. Přímý dovoz z RF do EU výrazně omezen sankcemi od 2022.</text>
+  </svg></div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2.5rem 0 1rem;font-size:1.2rem">Odkud Evropa dováží plyn (2025)</h3>
+  <div class="prose" style="margin-bottom:1rem"><p>U plynu je situace ještě přehlednější — a zranitelnější. Evropa se po roce 2022 masivně přeorientovala na americký LNG, který tvoří téměř 60 procent veškerého dováženého zkapalněného plynu. Ale pozor: <em>Katar dodával asi 8 procent EU LNG</em> — a tyto dodávky jsou nyní zcela přerušeny. Navíc se globální trh s LNG zpřísnil, protože asijští odběratelé (Japonsko, Korea, Taiwan) soutěží o stejné náhradní dodávky. A norský plynovod, klíčový pro Evropu, funguje na plnou kapacitu — není kam přidat.</p></div>
+
+  <div class="map-wrap" style="padding:0"><svg viewBox="0 0 800 520" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+    <rect width="800" height="520" fill="#0a0e17"/>
+
+    <!-- LNG SECTION -->
+    <text x="220" y="28" fill="#d4a017" font-size="13" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700">LNG (zkapalněný plyn)</text>
+    <text x="220" y="44" fill="rgba(212,160,23,.5)" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Import do EU, Q3 2025</text>
+
+    <!-- LNG donut chart approximation using arcs -->
+    <g transform="translate(220, 155)">
+      <!-- Background ring -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="30"/>
+      <!-- USA 59.9% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#2c5aa0" stroke-width="30" stroke-dasharray="320 534" stroke-dashoffset="133" opacity=".85"/>
+      <!-- Russia 12.7% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#7f8c8d" stroke-width="30" stroke-dasharray="68 534" stroke-dashoffset="-187" opacity=".7"/>
+      <!-- Algeria 7.7% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#27ae60" stroke-width="30" stroke-dasharray="41 534" stroke-dashoffset="-255" opacity=".7"/>
+      <!-- Qatar ~8% - HIGHLIGHTED -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#e63946" stroke-width="32" stroke-dasharray="43 534" stroke-dashoffset="-296" opacity=".9"/>
+      <!-- Others ~12% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#555" stroke-width="30" stroke-dasharray="64 534" stroke-dashoffset="-339" opacity=".5"/>
+      <!-- Center text -->
+      <text x="0" y="-5" fill="#e8e6e3" font-size="16" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700">LNG</text>
+      <text x="0" y="14" fill="#8b9cb5" font-size="10" font-family="'Source Sans 3',sans-serif" text-anchor="middle">dovoz do EU</text>
+    </g>
+    <!-- LNG Legend -->
+    <g transform="translate(60, 270)">
+      <rect x="0" y="0" width="14" height="14" rx="2" fill="#2c5aa0"/><text x="20" y="12" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">USA — 59.9 %</text>
+      <rect x="0" y="24" width="14" height="14" rx="2" fill="#7f8c8d"/><text x="20" y="36" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Rusko — 12.7 %</text>
+      <rect x="0" y="48" width="14" height="14" rx="2" fill="#e63946"/><text x="20" y="60" fill="#e63946" font-size="11" font-family="'Lora',serif" font-weight="600">Katar — ~8 % ⛔ ZASTAVENO</text>
+      <rect x="0" y="72" width="14" height="14" rx="2" fill="#27ae60"/><text x="20" y="84" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Alžírsko — 7.7 %</text>
+      <rect x="0" y="96" width="14" height="14" rx="2" fill="#555"/><text x="20" y="108" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Ostatní — ~12 %</text>
+    </g>
+
+    <!-- PIPELINE GAS SECTION -->
+    <text x="590" y="28" fill="#2a9d8f" font-size="13" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700">Plynovody</text>
+    <text x="590" y="44" fill="rgba(42,157,143,.5)" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Plyn v plynném stavu, Q3 2025</text>
+
+    <!-- Pipeline donut -->
+    <g transform="translate(590, 155)">
+      <circle cx="0" cy="0" r="85" fill="none" stroke="rgba(255,255,255,.04)" stroke-width="30"/>
+      <!-- Norway 51.8% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#2980b9" stroke-width="30" stroke-dasharray="277 534" stroke-dashoffset="133" opacity=".85"/>
+      <!-- Algeria 14.6% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#27ae60" stroke-width="30" stroke-dasharray="78 534" stroke-dashoffset="-144" opacity=".7"/>
+      <!-- UK 13.4% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#8e44ad" stroke-width="30" stroke-dasharray="72 534" stroke-dashoffset="-222" opacity=".7"/>
+      <!-- Russia ~10% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#7f8c8d" stroke-width="30" stroke-dasharray="53 534" stroke-dashoffset="-294" opacity=".5"/>
+      <!-- Others ~10% -->
+      <circle cx="0" cy="0" r="85" fill="none" stroke="#555" stroke-width="30" stroke-dasharray="54 534" stroke-dashoffset="-347" opacity=".4"/>
+      <text x="0" y="-5" fill="#e8e6e3" font-size="15" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700">Plynovody</text>
+      <text x="0" y="14" fill="#8b9cb5" font-size="10" font-family="'Source Sans 3',sans-serif" text-anchor="middle">dovoz do EU</text>
+    </g>
+    <!-- Pipeline Legend -->
+    <g transform="translate(430, 270)">
+      <rect x="0" y="0" width="14" height="14" rx="2" fill="#2980b9"/><text x="20" y="12" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Norsko — 51.8 %</text>
+      <rect x="0" y="24" width="14" height="14" rx="2" fill="#27ae60"/><text x="20" y="36" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Alžírsko — 14.6 %</text>
+      <rect x="0" y="48" width="14" height="14" rx="2" fill="#8e44ad"/><text x="20" y="60" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Velká Británie — 13.4 %</text>
+      <rect x="0" y="72" width="14" height="14" rx="2" fill="#7f8c8d"/><text x="20" y="84" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Rusko — ~10 %</text>
+      <rect x="0" y="96" width="14" height="14" rx="2" fill="#555"/><text x="20" y="108" fill="#e8e6e3" font-size="11" font-family="'Lora',serif">Ostatní — ~10 %</text>
+    </g>
+
+    <!-- Bottom note -->
+    <line x1="400" y1="56" x2="400" y2="390" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+    <text x="400" y="415" fill="#8b9cb5" font-size="9" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Zdroj: Eurostat (Q3 2025) · Plynovody = plyn přepravovaný potrubím (Nord Stream offline, norské trasy klíčové)</text>
+
+    <!-- KEY INSIGHT BOX -->
+    <rect x="50" y="435" width="700" height="60" rx="6" fill="rgba(230,57,70,.06)" stroke="rgba(230,57,70,.15)" stroke-width="1"/>
+    <text x="400" y="458" fill="#e63946" font-size="11" font-family="'Source Sans 3',sans-serif" text-anchor="middle" font-weight="600">⚠ Přímý podíl Zálivu na EU energetice: ~12 % ropy + ~8 % LNG</text>
+    <text x="400" y="478" fill="rgba(230,57,70,.6)" font-size="10" font-family="'Lora',serif" text-anchor="middle" font-style="italic">Ale cenový dopad = 100 %. Ropa a LNG jsou globální komodity — když chybí na trhu, zdraží pro všechny.</text>
+  </svg></div>
+
+  <div class="prose" style="margin-top:1.5rem">
+    <p><strong>Proč dopad na Evropu přesahuje přímý podíl?</strong> Představ si aukci, kde se prodává 100 jablek. Normálně je kupců dost a cena je nízká. Najednou zmizí 20 jablek ze stolu (= uzavření Hormuzu). Kupci, kteří ta jablka normálně kupovali (Čína, Indie, Japonsko), se nyní snaží koupit zbylá jablka — a nabízejí víc. I když ty sám jsi kupoval jablka od jiného prodejce (= Norsko, USA), ten prodejce teď vidí, že ostatní platí víc — a zvedne cenu i tobě. Přesně tak funguje globální trh s ropou a plynem.</p>
+    <p>Navíc tu je efekt <em>„soutěže o LNG"</em>. Když Katar přestane dodávat, Japonsko a Jižní Korea — které jsou na katarském LNG závislé ještě víc než Evropa — začnou agresivně nakupovat americký LNG na spotovém trhu. Tím se zvýší cena i pro evropské odběratele, kteří americký LNG potřebují též. Je to jako když se v obchodě najednou objeví dvakrát tolik zákazníků — i když jsi přišel první, cena jde nahoru.</p>
+  </div>
+
+  <h3 style="font-family:'Playfair Display',serif;margin:2.5rem 0 1rem;font-size:1.2rem">Zásoby plynu v EU — srovnání let</h3>
+  <div class="prose" style="margin-bottom:1rem"><p>Tento graf ukazuje, s jak prázdnými zásobníky Evropa do krize vstoupila. Na konci února 2026 měla EU v zásobnících jen 46 miliard kubických metrů plynu — o 40 procent méně než ve stejném období roku 2024. Přitom právě jaro je doba, kdy by se zásobníky měly plnit na zimu. Pokud budou dodávky LNG narušeny měsíce, Evropa může vstoupit do zimy 2026/27 s kriticky nízkými zásobami.</p></div>
+
+  <div class="map-wrap" style="padding:0"><svg viewBox="0 0 700 300" xmlns="http://www.w3.org/2000/svg" style="display:block;width:100%;height:auto">
+    <rect width="700" height="300" fill="#0a0e17"/>
+    <text x="350" y="25" fill="#8b9cb5" font-size="11" font-family="'Playfair Display',serif" text-anchor="middle" font-style="italic">Zásoby plynu v EU na konci února (mld. m³)</text>
+
+    <!-- Y axis -->
+    <line x1="120" y1="50" x2="120" y2="235" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+    <text x="112" y="68" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">80</text>
+    <line x1="120" y1="63" x2="600" y2="63" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+    <text x="112" y="118" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">60</text>
+    <line x1="120" y1="113" x2="600" y2="113" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+    <text x="112" y="168" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">40</text>
+    <line x1="120" y1="163" x2="600" y2="163" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+    <text x="112" y="218" fill="#8b9cb5" font-size="9" font-family="'JetBrains Mono'" text-anchor="end">20</text>
+    <line x1="120" y1="213" x2="600" y2="213" stroke="rgba(255,255,255,.03)" stroke-width="1"/>
+
+    <!-- Bars -->
+    <!-- 2024: 77 -->
+    <rect x="175" y="63" width="0" height="172" rx="4" fill="#2a9d8f" opacity=".7">
+      <animate attributeName="width" from="0" to="85" dur="1s" fill="freeze" begin="0.5s"/>
+    </rect>
+    <text x="217" y="54" fill="#2a9d8f" font-size="15" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700" opacity="0">77
+      <animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="1.3s"/>
+    </text>
+    <text x="217" y="252" fill="#8b9cb5" font-size="11" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Únor 2024</text>
+
+    <!-- 2025: 60 -->
+    <rect x="310" y="113" width="0" height="122" rx="4" fill="#f4a261" opacity=".7">
+      <animate attributeName="width" from="0" to="85" dur="1s" fill="freeze" begin="0.8s"/>
+    </rect>
+    <text x="352" y="104" fill="#f4a261" font-size="15" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700" opacity="0">60
+      <animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="1.6s"/>
+    </text>
+    <text x="352" y="252" fill="#8b9cb5" font-size="11" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Únor 2025</text>
+
+    <!-- 2026: 46 -->
+    <rect x="445" y="148" width="0" height="87" rx="4" fill="#e63946" opacity=".8">
+      <animate attributeName="width" from="0" to="85" dur="1s" fill="freeze" begin="1.1s"/>
+    </rect>
+    <text x="487" y="139" fill="#e63946" font-size="15" font-family="'Playfair Display',serif" text-anchor="middle" font-weight="700" opacity="0">46
+      <animate attributeName="opacity" from="0" to="1" dur="0.3s" fill="freeze" begin="1.9s"/>
+    </text>
+    <text x="487" y="252" fill="#e63946" font-size="11" font-family="'Source Sans 3',sans-serif" text-anchor="middle" font-weight="600">Únor 2026</text>
+
+    <!-- Decline arrow -->
+    <path d="M260,75 Q360,70 440,140" fill="none" stroke="rgba(230,57,70,.4)" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#arrEu)" opacity="0">
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="2.2s"/>
+    </path>
+    <defs><marker id="arrEu" markerWidth="8" markerHeight="6" refX="0" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="rgba(230,57,70,.5)"/></marker></defs>
+    <text x="380" y="90" fill="rgba(230,57,70,.6)" font-size="10" font-family="'JetBrains Mono'" text-anchor="middle" opacity="0">–40 % za 2 roky
+      <animate attributeName="opacity" from="0" to="1" dur="0.5s" fill="freeze" begin="2.2s"/>
+    </text>
+
+    <text x="350" y="285" fill="rgba(139,156,181,.4)" font-size="8" font-family="'Source Sans 3',sans-serif" text-anchor="middle">Zdroj: Bruegel, Gas Infrastructure Europe (GIE) · Hodnoty na konci února každého roku</text>
+  </svg></div>
+
+  <div class="ex exw"><strong>⚡ Klíčový paradox:</strong> Evropa po roce 2022 investovala miliardy do odchodu od ruského plynu. Ale nahradila jednu závislost jinou — a tato nová závislost teď selhává. Analytici Bruegelu píší: „Strukturální expozice Evropy geopolitickým šokům zůstává zakořeněna v pokračující závislosti na importovaných fosilních palivech obchodovaných na volatilních globálních trzích."</div>
+
+  <div class="ex"><strong>🎒 Jednoduše řečeno:</strong> Představ si, že tvůj starý dodavatel pizzy přestal dodávat (= Rusko). Tak sis našel nového (= Katar a další). Teď ale zavřeli silnici, po které nový dodavatel jezdí (= Hormuz). Výsledek: zase nemáš pizzu — a navíc máš v lednici méně zásob než minule, protože jsi je nestihl doplnit.</div>
+</section>
+
+<!-- 10 SCENARIOS -->
+<section id="s10">
+  <h2><span class="num">10</span> Co bude dál? Tři scénáře</h2><div class="divider"></div>
+
+  <div class="prose">
+    <p>Předpovídat vývoj ozbrojených konfliktů je ze své podstaty nespolehlivé — příliš mnoho závisí na rozhodnutích jednotlivců, náhodách a reakcích protivníka. Přesto lze na základě dostupných informací nastínit tři hlavní vývojové linie, které se liší především v jedné klíčové otázce: <em>jak rychle se podaří obnovit provoz přes Hormuzský průliv?</em></p>
+  </div>
+
+  <div class="sc-tabs" id="scTabs">
+    <button class="sc-tab ao" data-s="o">🟢 Optimistický</button>
+    <button class="sc-tab" data-s="r">🟡 Realistický</button>
+    <button class="sc-tab" data-s="p">🔴 Pesimistický</button>
+  </div>
+  <div class="sc-content">
+    <div class="sc-p vis" id="sco">
+      <h3 style="color:#2a9d8f">🟢 Příměří do konce března</h3>
+      <p style="color:#8b9cb5;margin-bottom:1rem">Pravděpodobnost: <strong style="color:#2a9d8f">15–20 %</strong></p>
+      <p>V tomto scénáři kombinace diplomatického tlaku — především ze strany Číny, která má ekonomický vliv na Írán, a Ruska, které má zájem na stabilních energetických trzích — a postupného vyčerpání íránských raketových zásob vede k dojednání příměří ještě v březnu. Nový Nejvyšší vůdce Mojtaba Chameneí přijme omezenou dohodu výměnou za zmírnění sankcí a zastavení bombardování.</p>
+      <p style="margin-top:.8rem">Průliv by se v tomto případě otevíral postupně — nejprve pro neutrální lodě, pak pro ostatní. Pojistné by zůstalo zvýšené měsíce. Návrat k normálnímu provozu by trval dva až čtyři měsíce. Cena ropy by klesla k 75–80 dolarům za barel.</p>
+      <p style="margin-top:.8rem"><strong>Proč je to málo pravděpodobné?</strong> Zabití Nejvyššího vůdce Chameneího fundamentálně změnilo dynamiku konfliktu. Jeho syn nemůže ustoupit, aniž by ohrozil svou čerstvou legitimitu. Na straně USA Trump otevřeně deklaroval cíle, které předpokládají pokračování operace. Diplomatická cesta existuje v teorii, ale v praxi pro ni aktuálně chybí politická vůle na obou stranách.</p>
+    </div>
+    <div class="sc-p" id="scr">
+      <h3 style="color:#f4a261">🟡 Vleklý konflikt s postupným otevíráním</h3>
+      <p style="color:#8b9cb5;margin-bottom:1rem">Pravděpodobnost: <strong style="color:#f4a261">50–60 %</strong></p>
+      <p>Toto je scénář, na který se většina analytiků shoduje jako na nejpravděpodobnější. Válka pokračuje několik dalších týdnů, možná měsíc či dva. Během této doby americké a spojenecké síly postupně degradují íránské útočné schopnosti v průlivu — ničí raketové baterie na pobřeží, neutralizují miny, likvidují zbývající drony. V určitém bodě — odhadem za čtyři až osm týdnů — se bezpečnostní situace zlepší natolik, že námořní konvoje pod eskortou západních válečných lodí začnou proplávat.</p>
+      <p style="margin-top:.8rem">Provoz bude ale pomalý a drahý. Pojistné zůstane mnohonásobně vyšší. Plný návrat k normálu potrvá tři až šest měsíců. Cena ropy se ustálí někde mezi 80 a 110 dolary za barel. Čína, Indie a Turecko si mezitím vyjednají s Íránem vlastní bilaterální dohody o průjezdu. Světová ekonomika zpomalí o 0,5 až 1,5 procenta HDP.</p>
+      <p style="margin-top:.8rem"><strong>Klíčové riziko tohoto scénáře:</strong> Takzvaná „černá labuť" — neočekávaná událost, která všechno změní. Například pokud íránská mina nebo raketa potopí velký tanker a dojde k masivnímu úniku ropy, průliv bude neprůjezdný nejen kvůli bezpečnosti, ale i kvůli ekologické katastrofě. To by posunulo situaci směrem k pesimistickému scénáři.</p>
+    </div>
+    <div class="sc-p" id="scp">
+      <h3 style="color:#e63946">🔴 Rozšíření konfliktu</h3>
+      <p style="color:#8b9cb5;margin-bottom:1rem">Pravděpodobnost: <strong style="color:#e63946">20–25 %</strong></p>
+      <p>V tomto scénáři Írán nasadí strategické rezervy zbraní, které během Dvanáctidenní války v roce 2025 záměrně zadržel — rakety dlouhého doletu Khorramshahr-4, pokročilé drony Shahed-238 a řízené střely s plochou dráhou letu. Konflikt se rozšíří geograficky: Hizballáh z Libanonu otevře plnou severní frontu proti Izraeli, Húsíové z Jemenu uzavřou průliv Bab el-Mandeb a tím de facto i Suezský kanál. Obě hlavní námořní úžiny Blízkého východu se stanou neprůchodnými.</p>
+      <p style="margin-top:.8rem">Írán splní svou hrozbu a zapaluje ropnou infrastrukturu v zálivu — rafinérie, terminály, podmořské ropovody. Výsledkem je uzavření Hormuzu na měsíce. Cena ropy překoná 150, možná 200 dolarů za barel. Strategické rezervy se rychle vyčerpají. Následuje globální recese, potravinová krize v zemích závislých na hnojivech z Perského zálivu a politická destabilizace v celém regionu.</p>
+      <p style="margin-top:.8rem"><strong>Nejextrémnější varianta</strong> zahrnuje regionální válku s dalšími aktéry. Rusko využije situaci k posílení vlastní pozice na energetických trzích. Čína bude tlačit na řešení, které posiluje její vliv v regionu. Blízký východ vstoupí do éry nového uspořádání, podobně jako po druhé světové válce.</p>
+    </div>
+  </div>
+
+  <div class="ex" style="margin-top:2rem"><strong>🎒 Jednoduše řečeno:</strong> Je to jako požár v domě. Nejlepší scénář (🟢): hasiči ho rychle uhasí a škody jsou omezené. Nejpravděpodobnější (🟡): požár hoří déle, poškodí několik místností, ale nakonec se podaří ho zvládnout. Nejhorší (🔴): požár se rozšíří na celou ulici a trvá, než ho zastaví. V každém případě platí — čím déle hoří, tím větší jsou škody a tím déle trvá oprava.</div>
+</section>
+
+<footer>
+  <p style="font-family:'Playfair Display';font-size:1.1rem;margin-bottom:.5rem">Hormuzský průliv — Interaktivní situační report</p>
+  <p>Zdroje: IEA, EIA, CRS, USNI News, Wikipedia, CNBC, CNN, Flashpoint, Britannica. 14. 3. 2026.</p>
+  <p style="margin-top:.5rem">Mapy: reálné obrysové souřadnice pobřeží, Mercatorova projekce. Zjednodušeno pro vzdělávací účely.</p>
+</footer>
+
+
+<script>
+const T='https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png';
+const A='© <a href="https://osm.org">OSM</a> · <a href="https://carto.com">CARTO</a>';
+function ic(c,s){return L.divIcon({className:'',html:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+c+';box-shadow:0 0 '+Math.round(s*0.8)+'px '+c+'80;border:1.5px solid rgba(255,255,255,.25)"></div>',iconSize:[s,s],iconAnchor:[s/2,s/2]})}
+function pc(c,s){return L.divIcon({className:'',html:'<div style="width:'+s+'px;height:'+s+'px;border-radius:50%;background:'+c+';box-shadow:0 0 14px '+c+';position:relative"><div style="position:absolute;inset:-8px;border-radius:50%;border:2px solid '+c+';opacity:.5;animation:lpp 2s ease-out infinite"></div><div style="position:absolute;inset:-8px;border-radius:50%;border:1.5px solid '+c+';opacity:.3;animation:lpp 2s ease-out .7s infinite"></div></div>',iconSize:[s,s],iconAnchor:[s/2,s/2]})}
+function pp(t,s){return '<b>'+t+'</b><div class="sub">'+s+'</div>';}
+function lbl(txt,col,sz){return L.divIcon({className:'',html:'<div style="font:600 '+(sz||10)+'px \'JetBrains Mono\',monospace;color:'+col+';white-space:nowrap;text-shadow:0 0 6px #000,0 0 3px #000">'+txt+'</div>',iconAnchor:[-5,5]})}
+
+// ═══════ MAP 1: PERSKÝ ZÁLIV ═══════
+(function(){
+var m=L.map('map1',{zoomControl:false,scrollWheelZoom:false,attributionControl:false}).setView([26.3,52.5],6);
+L.tileLayer(T,{attribution:A,maxZoom:10,subdomains:'abcd'}).addTo(m);L.control.zoom({position:'topright'}).addTo(m);
+
+// Zóna blokády
+L.polygon([[27.0,55.6],[26.5,56.1],[25.8,56.9],[25.3,56.7],[25.6,55.8],[26.3,55.3]],{color:'#e63946',weight:2,fillColor:'#e63946',fillOpacity:.07,dashArray:'8 4'}).addTo(m).bindPopup(pp('⛔ Blokáda Hormuzského průlivu','Šířka pouhých 39 km. Od 4. března 2026 fakticky uzavřen Islámskými revolučními gardami (IRGC). Tankery zasaženy raketami, drony a minami. Provoz klesl na nulu.'));
+
+// Námořní koridory
+L.polyline([[27.0,49.0],[26.5,50.5],[26.2,52.0],[26.0,53.5],[25.9,55.0],[26.1,55.8],[26.3,56.2],[26.2,56.6]],{color:'#d4a017',weight:3,dashArray:'10 6',opacity:.5}).addTo(m).bindPopup(pp('🚢 Výstupní plavební koridor','Naložené tankery opouštějí Perský záliv směrem do Indického oceánu. Šířka koridoru pouhé 3 km.'));
+L.polyline([[26.0,56.8],[26.15,56.5],[26.1,56.0],[25.8,55.3],[25.7,54.0]],{color:'#aaa',weight:1.5,dashArray:'6 4',opacity:.22}).addTo(m).bindPopup(pp('Vstupní koridor','Prázdné tankery vplouvají do zálivu pro nový náklad.'));
+
+// Ropovody — alternativní trasy
+L.polyline([[25.9,49.6],[25.0,47.0],[24.2,43.0],[24.1,38.2]],{color:'#2a9d8f',weight:3,dashArray:'10 5',opacity:.55}).addTo(m).bindPopup(pp('🟢 Ropovod East-West','Saúdská Arábie: z Abqaiq do přístavu Yanbu na Rudém moři. Kapacita ~5 mil. barelů/den — hlavní alternativa k průlivu.'));
+L.polyline([[23.9,54.0],[24.5,55.2],[25.12,56.35]],{color:'#2a9d8f',weight:2.5,dashArray:'8 4',opacity:.42}).addTo(m).bindPopup(pp('🟢 Ropovod Habshan–Fujairah','SAE: obchází průliv. Kapacita ~1,5 mil. barelů/den. Fujairah leží v Ománském zálivu, mimo dosah blokády.'));
+L.marker([24.1,38.2],{icon:ic('#2a9d8f',12)}).addTo(m).bindPopup(pp('🛢️ Yanbu','Přístav Saúdské Arábie na Rudém moři — koncový bod ropovodu East-West. Alternativní exportní trasa.'));
+
+// Ropné terminály
+[[26.63,50.15,'Ras Tanura','Saúdská Arábie — největší ropný terminál na světě. <b>Zasažen íránskou raketou 1. března 2026.</b>',14],
+ [25.90,51.55,'Ras Laffan','Katar — největší terminál na zkapalněný zemní plyn (LNG) na světě. Produkce zastavena 2. března.',13],
+ [25.12,55.27,'Jebel Ali','SAE/Dubaj — největší přístav celého Blízkého východu. <b>Zasažen íránskou raketou.</b>',12],
+ [25.15,56.35,'Fujairah','SAE — klíčový terminál <b>mimo Hormuz</b>. Koncový bod ropovodu Habshan–Fujairah. Alternativní vývoz.',12],
+ [29.37,47.98,'Mina Al Ahmadi','Kuvajt — hlavní kuvajstký ropný exportní přístav.',10],
+ [30.0,47.85,'Basra Oil Terminal','Irák — klíčový exportní terminál v severní části zálivu.',10],
+ [29.25,50.32,'Kharg Island','Írán — hlavní íránský exportní terminál (přes 90 % íránského exportu ropy).',11],
+ [25.95,49.7,'Abqaiq','SA — největší středisko pro zpracování ropy na světě. Kapacita 7 mil. b/d.',10],
+ [24.45,54.65,'Abu Dhabi (ADNOC)','SAE — sídlo národní ropné společnosti ADNOC.',9],
+].forEach(function(o){var cl=o[2]==='Fujairah'?'#2a9d8f':'#d4a017';L.marker([o[0],o[1]],{icon:ic(cl,o[4])}).addTo(m).bindPopup(pp('🛢️ '+o[2],o[3]))});
+
+// IRGC pozice
+[[27.18,56.27,'Bandar Abbas','Hlavní námořní základna IRGC. Stovky rychlých útočných člunů, protilodní rakety C-802/Noor, sklady 5 000+ námořních min.',12],
+ [26.56,54.35,'Búšehr','Námořní základna + jaderná elektrárna. Jeden z hlavních íránských přístavů.',10],
+ [26.77,55.8,'Ostrov Qeshm (IRGC)','Největší ostrov Perského zálivu. Raketové baterie, pozorovatelny, rychlé čluny.',10],
+ [26.2,55.35,'Ostrov Larak','Protilodní raketové baterie. Strategická pozice přímo u plavební dráhy.',10],
+ [26.48,55.48,'Ostrov Hormuz','IRGC pozorovatelna, radarové systémy, VHF vysílače (blokádní oznámení).',9],
+ [25.65,57.78,'Jask','Nový íránský námořní přístav a ropný terminál na pobřeží Ománského zálivu — mimo průliv.',9],
+].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#c0392b',o[4])}).addTo(m).bindPopup(pp('🇮🇷 '+o[2],o[3]))});
+
+// Americké/spojenecké základny
+[[25.41,51.31,'Al Udeid','Katar — největší americká letecká základna v regionu. Centrum operačního velení CENTCOM. <b>Zasažena íránskými balistickými raketami.</b>',11],
+ [29.07,48.08,'Camp Arifjan','Kuvajt — americká logistická základna. <b>Zasažena raketami.</b>',10],
+ [26.25,50.65,'NSA Bahrajn','Sídlo 5. americké flotily (US Fifth Fleet). Dron Shahed-136 zasáhl radarovou instalaci.',10],
+].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#2c5aa0',o[4])}).addTo(m).bindPopup(pp('🇺🇸 '+o[2],o[3]))});
+
+// Pulsní marker na průlivu
+L.marker([26.1,56.4],{icon:pc('#e63946',22)}).addTo(m).bindPopup(pp('⛔ BLOKÁDA','Od 4. března 2026: tankerový provoz = nula. IRGC útočí na lodě. Přes 300 lodí uvázlo v zálivu. Největší narušení dodávek ropy v historii.'));
+// Oblast kotvících tankerů
+L.circle([25.3,57.3],{radius:45000,color:'#f4a261',weight:1.5,fillColor:'#f4a261',fillOpacity:.06,dashArray:'5 3'}).addTo(m).bindPopup(pp('🚢 Oblast kotvících tankerů','Přes 150 tankerů kotvilo v Ománském zálivu a čekalo na průjezd. K 14. březnu přes 300 lodí uvězněno.'));
+})();
+
+// ═══════ MAP 2: GLOBÁLNÍ ROPNÉ TRASY ═══════
+(function(){
+var m=L.map('map2',{zoomControl:false,scrollWheelZoom:false,attributionControl:false,worldCopyJump:true}).setView([18,52],3);
+L.tileLayer(T,{attribution:A,maxZoom:8,subdomains:'abcd',noWrap:false}).addTo(m);L.control.zoom({position:'topright'}).addTo(m);
+
+// Hlavní úzká místa
+L.marker([26.5,56.4],{icon:pc('#e63946',20)}).addTo(m).bindPopup(pp('⛔ Hormuzský průliv','Blokáda od 4. března 2026 — odříznuto 20 % světových dodávek ropy.'));
+L.marker([12.6,43.3],{icon:pc('#f4a261',16)}).addTo(m).bindPopup(pp('⚠️ Bab el-Mandeb','Húsíové z Jemenu obnovili útoky 28. února — Suezský kanál ohrožen.'));
+L.marker([30.5,32.3],{icon:ic('#f4a261',8)}).addTo(m).bindPopup(pp('Suezský průplav','Maersk zastavil i trans-suezské tranzity.'));
+
+// Blokované trasy
+L.polyline([[26.3,56.8],[24,60],[20,66],[15,72],[10,80],[8,88],[5,96],[8,102],[14,108],[20,114],[26,118],[32,120]],{color:'#d4a017',weight:4,opacity:.6,dashArray:'10 5'}).addTo(m).bindPopup(pp('Ropa → Čína','~5,5 mil. barelů/den — největší ropná trasa na světě. <b>BLOKOVÁNO.</b>'));
+L.polyline([[26.3,56.8],[23,60],[19,66],[15,70],[12,73]],{color:'#d4a017',weight:3,opacity:.45,dashArray:'8 5'}).addTo(m).bindPopup(pp('Ropa → Indie','~4,5 mil. barelů/den. <b>BLOKOVÁNO.</b>'));
+L.polyline([[26.3,56.8],[24,62],[20,70],[14,82],[10,95],[8,105],[14,115],[22,125],[30,132],[35,137]],{color:'#d4a017',weight:2.5,opacity:.35,dashArray:'6 4'}).addTo(m).bindPopup(pp('Ropa → Japonsko / Korea','~4 mil. barelů/den. Japonsko dováží 70 % ropy přes Hormuz — mimořádná zranitelnost.'));
+L.polyline([[26.3,56.8],[24,50],[20,42],[18,38],[22,32],[30,18],[38,8],[44,2]],{color:'#d4a017',weight:2,opacity:.3,dashArray:'5 4'}).addTo(m).bindPopup(pp('Ropa → Evropa','Via Suez. Dvojitě blokováno — Hormuz i Bab el-Mandeb.'));
+
+// Alternativa: Mys Dobré naděje
+L.polyline([[26.3,56.8],[22,54],[15,48],[8,42],[0,35],[-8,28],[-18,20],[-28,18],[-35,18],[-34,22],[-28,12],[-18,2],[-8,-5],[2,-2],[12,0],[22,-2],[32,-5],[40,0],[45,5]],{color:'#2a9d8f',weight:2.5,opacity:.45,dashArray:'14 7'}).addTo(m).bindPopup(pp('Alternativa: Mys Dobré naděje','Objížďka kolem celé Afriky. Prodlužuje cestu o 2–3 týdny. Výrazně vyšší náklady na palivo a pojistné.'));
+
+// Ropovod Yanbu
+L.polyline([[24,38],[20,38],[15,40],[12.6,43.3]],{color:'#8e44ad',weight:2.5,opacity:.4,dashArray:'8 4'}).addTo(m).bindPopup(pp('Ropovod SA → Yanbu','Saúdský ropovod East-West obchází Hormuz. Max. ~5 mil. b/d (vs. 20 mil. přes průliv).'));
+L.marker([24.1,38.2],{icon:ic('#8e44ad',10)}).addTo(m).bindPopup(pp('🛢️ Yanbu','Přístav na Rudém moři — alternativní exportní trasa SA.'));
+
+// Odběratelé
+[[35,105,'🇨🇳 Čína','Největší odběratel ropy z Perského zálivu — ~28 % objemu přes Hormuz. Získala výjimku z blokády.',12],
+ [20,78,'🇮🇳 Indie','~22 % ropy z průlivu. Vláda zvažuje nasazení námořnictva.',10],
+ [36,140,'🇯🇵 Japonsko','70 % importu ropy přes Hormuz. Uvolňuje 80 mil. barelů z rezerv.',10],
+ [36,128,'🇰🇷 Jižní Korea','~9 % ropy z průlivu.',8],
+ [48,10,'🇪🇺 Evropa','~7 %. Dvojitě blokováno. Francie chystá eskortní misi.',10],
+ [38,-100,'🇺🇸 USA','~6 % přímý import, ale globální ceny dopadají na každého. Benzín → $5/galon.',10],
+].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#2d7ec7',o[4])}).addTo(m).bindPopup(pp(o[2],o[3]))});
+
+// Producenti
+[[24.5,45,'🇸🇦 Saúdská Arábie','Největší exportér. 13. 3. snížila produkci o 20 % (Safaniya zavřena).'],
+ [33,44,'🇮🇶 Irák','Druhý největší producent OPECu. Basra Oil Terminal klíčový.'],
+ [24,54,'🇦🇪 SAE','Exportní terminály. Fujairah bypass mimo průliv.'],
+ [25.3,51.2,'🇶🇦 Katar','Největší exportér LNG na světě — zastaveno 2. 3. Force majeure na kontrakty.'],
+].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#27ae60',9)}).addTo(m).bindPopup(pp(o[2],o[3]))});
+})();
+
+// ═══════ MAP 3: ANATOMIE PRŮLIVU ═══════
+(function(){
+var m=L.map('map3',{zoomControl:false,scrollWheelZoom:false,attributionControl:false}).setView([26.25,56.3],10);
+L.tileLayer(T,{attribution:A,maxZoom:13,subdomains:'abcd'}).addTo(m);L.control.zoom({position:'topright'}).addTo(m);
+
+// Kill box zóna
+L.rectangle([[25.7,55.4],[26.7,57.4]],{color:'#e63946',weight:1.5,fillColor:'#e63946',fillOpacity:.035,dashArray:'10 5'}).addTo(m).bindPopup(pp('„Kill box"','Označení amerického námořnictva pro oblast Hormuzského průlivu. Kombinace íránských min, dronů, pobřežních raket a rychlých člunů činí průjezd extrémně nebezpečným — i pro válečné lodě.'));
+
+// Outbound koridor
+L.polyline([[26.32,55.3],[26.30,55.6],[26.30,55.9],[26.33,56.1],[26.36,56.3],[26.37,56.5],[26.34,56.7],[26.28,56.9],[26.18,57.1],[26.05,57.3],[25.95,57.5]],{color:'#d4a017',weight:4,dashArray:'12 5',opacity:.55}).addTo(m).bindPopup(pp('Výstupní koridor (Outbound)','Trasa pro naložené tankery ven ze zálivu. Šířka pouhé 3 km. Nyní zcela prázdný — žádná loď neproplula od 1. března.'));
+// Inbound koridor
+L.polyline([[25.85,57.5],[25.92,57.3],[26.0,57.1],[26.08,56.9],[26.15,56.7],[26.17,56.5],[26.18,56.3],[26.14,56.1],[26.08,55.9],[26.02,55.6],[25.98,55.3]],{color:'#aaa',weight:2,dashArray:'6 4',opacity:.22}).addTo(m).bindPopup(pp('Vstupní koridor (Inbound)','Trasa pro prázdné tankery vplouvající do zálivu.'));
+
+// Minové pole
+L.polygon([[26.32,55.9],[26.35,56.15],[26.3,56.3],[26.22,56.35],[26.12,56.22],[26.1,56.0],[26.15,55.88],[26.25,55.85]],{color:'#f39c12',weight:1.5,fillColor:'#f39c12',fillOpacity:.06,dashArray:'5 3'}).addTo(m).bindPopup(pp('💣 Oblast hlášených min','Írán údajně položil méně než 10 min. I jediná mina ale dokáže vyřadit obří tanker — a hlavně zastavit veškerý provoz. Trump pohrozil „vojenskými důsledky, jaké svět neviděl", pokud Írán miny neodstraní.'));
+// Jednotlivé miny
+[[26.25,56.05],[26.2,56.15],[26.28,56.25],[26.3,56.0],[26.18,55.95],[26.15,56.1]].forEach(function(p){
+  L.circle([p[0],p[1]],{radius:600,color:'#f39c12',weight:1,fillColor:'#f39c12',fillOpacity:.18}).addTo(m);
+  L.marker([p[0],p[1]],{icon:ic('#f39c12',7)}).addTo(m);
+});
+L.marker([26.22,56.1],{icon:lbl('💣 hlášené miny','#f39c12',11)}).addTo(m);
+
+// IRGC pozice
+[[27.18,56.27,'Bandar Abbas','Hlavní námořní základna IRGC. Centrum velení pro celý průliv. Stovky rychlých útočných člunů, protilodní rakety typu C-802/Noor, sklady námořních min.',12],
+ [26.77,55.8,'Qeshm — IRGC','Ostrov Qeshm — největší v Perském zálivu. Raketové baterie, radary, pozice rychlých člunů.',10],
+ [26.2,55.35,'Ostrov Larak','Protilodní raketové baterie krátkého doletu. Klíčová pozice — leží přímo u plavební dráhy.',10],
+ [26.48,55.48,'Ostrov Hormuz','Pozorovatelna, radarové systémy, VHF vysílače (odtud šla varovná hlášení blokády).',9],
+ [26.88,56.35,'Pobřežní baterie','Protilodní raketové pozice na íránském pobřeží. Dostřel pokrývá celou šíři průlivu.',9],
+ [26.68,55.92,'Základna rychlých člunů','IRGC provozuje stovky malých rychlých člunů schopných rojových útoků na tankery.',9],
+].forEach(function(o){L.marker([o[0],o[1]],{icon:ic('#c0392b',o[4])}).addTo(m).bindPopup(pp('🇮🇷 '+o[2],o[3]))});
+
+// Zasažené lodě
+[[26.2,56.4,'Tanker (28. února)','Zasažen a zapálen v noci zahájení operace u ománského pobřeží. Posádka evakuována.'],
+ [26.08,56.15,'Safeen Prestige (5. března)','Zasažen protilodní raketou. Remorkér vyslaný na pomoc byl o den později potopen dvěma raketami — 3 námořníci nezvěstní.'],
+ [26.12,56.55,'Mayuree Naree (11. března)','Thajská nákladní loď zapálena. Thajské ministerstvo zahraničí podalo „nejostřejší protest" íránskému velvyslanci.'],
+].forEach(function(o){
+  L.marker([o[0],o[1]],{icon:L.divIcon({className:'',html:'<div style="color:#e63946;font-size:20px;font-weight:bold;text-shadow:0 0 12px rgba(230,57,70,.7)">✕</div>',iconSize:[20,20],iconAnchor:[10,10]})}).addTo(m).bindPopup(pp('💥 '+o[2],o[3]));
+});
+
+// Šířka koridoru
+L.polyline([[26.37,56.35],[26.17,56.35]],{color:'#f4a261',weight:1.5,dashArray:'4 3',opacity:.5}).addTo(m);
+L.marker([26.27,56.38],{icon:lbl('↕ ~3 km','#f4a261',10)}).addTo(m);
+
+// Pulsní marker blokády
+L.marker([26.25,56.2],{icon:pc('#e63946',18)}).addTo(m);
+})();
+
+// ═══════ UI INTERAKCE ═══════
+var bO=new IntersectionObserver(function(e){e.forEach(function(en){if(en.isIntersecting){en.target.querySelectorAll('.obf').forEach(function(b,i){setTimeout(function(){b.classList.add('an')},i*120)});bO.unobserve(en.target)}})},{threshold:.3});
+var ob=document.getElementById('oilBars');if(ob)bO.observe(ob);
+document.querySelectorAll('.at-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.at-tab').forEach(function(x){x.classList.remove('ac')});t.classList.add('ac');document.querySelectorAll('.at-panel').forEach(function(p){p.classList.remove('vis')});document.getElementById('p-'+t.dataset.p).classList.add('vis')})});
+document.querySelectorAll('.sc-tab').forEach(function(t){t.addEventListener('click',function(){document.querySelectorAll('.sc-tab').forEach(function(x){x.classList.remove('ao','ar','ap')});var s=t.dataset.s;t.classList.add(s==='o'?'ao':s==='r'?'ar':'ap');document.querySelectorAll('.sc-p').forEach(function(p){p.classList.remove('vis')});document.getElementById('sc'+s).classList.add('vis')})});
+var secs=document.querySelectorAll('section[id]'),navs=document.querySelectorAll('.sticky-nav a');
+window.addEventListener('scroll',function(){var c='';secs.forEach(function(s){if(scrollY>=s.offsetTop-120)c=s.id});navs.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+c)})});
+
+// ═══ TEXT-TO-SPEECH (Czech) ═══
+(function(){
+  if(!('speechSynthesis' in window))return;
+  var synth=window.speechSynthesis;
+  var rate=1.0;
+  var activeBtn=null;
+  var sectionIdx=0;
+
+  // Insert TTS buttons before all readable content blocks
+  var targets=document.querySelectorAll('.prose, .chapter-intro');
+  targets.forEach(function(el,i){
+    // Collect all readable text in this section context
+    var section=el.closest('section');
+    if(!section)return;
+    // Only add one button per section (on the first target)
+    if(section.querySelector('.tts-btn'))return;
+
+    var btn=document.createElement('button');
+    btn.className='tts-btn';
+    btn.setAttribute('data-section-id',section.id||('sec-'+i));
+    btn.innerHTML='<span class="tts-icon">&#9654;</span><span class="tts-label">Přečíst nahlas</span><span class="tts-bar"><span></span><span></span><span></span><span></span></span><span class="tts-speed"><button class="spd-btn" data-spd="0.8">0.8×</button><button class="spd-btn spd-active" data-spd="1">1×</button><button class="spd-btn" data-spd="1.3">1.3×</button></span>';
+
+    // Insert before the first prose/chapter-intro in the section
+    var firstContent=section.querySelector('.prose, .chapter-intro');
+    if(firstContent)section.insertBefore(btn,firstContent);
+  });
+
+  // Gather readable text from a section
+  function getSectionText(section){
+    var parts=[];
+    var els=section.querySelectorAll('.chapter-intro, .prose p, .ex, .info-card p, .at-panel.vis p, .sc-p.vis p, .sc-p.vis h3');
+    els.forEach(function(el){
+      var t=el.textContent.trim();
+      if(t.length>10)parts.push(t);
+    });
+    return parts.join('. ');
+  }
+
+  // Find Czech voice
+  function getCzechVoice(){
+    var voices=synth.getVoices();
+    // Prefer cs-CZ voices
+    for(var i=0;i<voices.length;i++){
+      if(voices[i].lang&&voices[i].lang.indexOf('cs')===0)return voices[i];
+    }
+    // Fallback: any voice with "Czech" in name
+    for(var i=0;i<voices.length;i++){
+      if(voices[i].name&&voices[i].name.toLowerCase().indexOf('czech')>=0)return voices[i];
+    }
+    return null;
+  }
+
+  // Stop any current speech
+  function stopAll(){
+    synth.cancel();
+    if(activeBtn){
+      activeBtn.classList.remove('playing');
+      activeBtn.querySelector('.tts-icon').innerHTML='&#9654;';
+      activeBtn.querySelector('.tts-label').textContent='Přečíst nahlas';
+      activeBtn=null;
+    }
+  }
+
+  // Speak text
+  function speak(text,btn){
+    stopAll();
+    if(!text||text.length<20)return;
+
+    var voice=getCzechVoice();
+
+    // Split into chunks (SpeechSynthesis has ~200-300 char limit in some browsers)
+    var sentences=text.match(/[^.!?]+[.!?]+/g)||[text];
+    var chunks=[];
+    var current='';
+    sentences.forEach(function(s){
+      if((current+s).length>180){
+        if(current)chunks.push(current.trim());
+        current=s;
+      }else{
+        current+=s;
+      }
+    });
+    if(current)chunks.push(current.trim());
+
+    activeBtn=btn;
+    btn.classList.add('playing');
+    btn.querySelector('.tts-icon').innerHTML='&#9724;';
+    btn.querySelector('.tts-label').textContent='Zastavit';
+    sectionIdx=0;
+
+    function speakNext(){
+      if(sectionIdx>=chunks.length){
+        stopAll();
+        return;
+      }
+      var utter=new SpeechSynthesisUtterance(chunks[sectionIdx]);
+      utter.lang='cs-CZ';
+      utter.rate=rate;
+      utter.pitch=1.0;
+      if(voice)utter.voice=voice;
+      utter.onend=function(){
+        sectionIdx++;
+        speakNext();
+      };
+      utter.onerror=function(){
+        sectionIdx++;
+        speakNext();
+      };
+      synth.speak(utter);
+    }
+    speakNext();
+  }
+
+  // Button clicks
+  document.addEventListener('click',function(e){
+    // Speed buttons
+    var spdBtn=e.target.closest('.spd-btn');
+    if(spdBtn){
+      e.stopPropagation();
+      var newRate=parseFloat(spdBtn.dataset.spd);
+      rate=newRate;
+      document.querySelectorAll('.spd-btn').forEach(function(b){
+        b.classList.toggle('spd-active',parseFloat(b.dataset.spd)===newRate);
+      });
+      // If currently playing, restart with new rate
+      if(activeBtn&&synth.speaking){
+        var section=activeBtn.closest('section');
+        var text=getSectionText(section);
+        speak(text,activeBtn);
+      }
+      return;
+    }
+
+    // TTS play/stop buttons
+    var ttsBtn=e.target.closest('.tts-btn');
+    if(!ttsBtn)return;
+
+    if(ttsBtn.classList.contains('playing')){
+      stopAll();
+      return;
+    }
+
+    var section=ttsBtn.closest('section');
+    if(!section)return;
+    var text=getSectionText(section);
+    speak(text,ttsBtn);
+  });
+
+  // Chrome requires voices to be loaded async
+  if(synth.onvoiceschanged!==undefined){
+    synth.onvoiceschanged=function(){};
+  }
+  // Preload voices
+  synth.getVoices();
+
+  // Stop speech on page unload
+  window.addEventListener('beforeunload',function(){synth.cancel()});
+})();
+</script>
+</body>
+</html>
